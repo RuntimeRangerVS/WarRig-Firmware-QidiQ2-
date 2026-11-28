@@ -428,15 +428,15 @@ WarRig uses, and thanks:
 
 ## License
 
-WarRig is free for personal, hobby and other noncommercial use under the
-[PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use it, change it and share it for noncommercial
-purposes, as long as the licence and its `Required Notice` line go with every copy.
+WarRig's original software, documentation and screenshots are available under the
+[PolyForm Noncommercial License 1.0.0](LICENSE.md). The license permits noncommercial use,
+modification and sharing. If you share covered material, include the Required Notice and
+a copy of the license terms or their official URL.
 
-Selling WarRig, bundling it with a printer or product you sell, or using it in a paid service needs separate
-written permission. Ask by opening an issue on this repository.
+For commercial permission, open an issue in this repository.
 
-Parts made by others (LVGL, the Inter typeface, and the copied parts of the printer's stock macros) keep their
-own licences. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components and the
+portions of the print macros derived from QIDI's stock configuration.
 
 ---
 

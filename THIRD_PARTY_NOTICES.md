@@ -1,8 +1,7 @@
 # Third-party notices
 
-WarRig's own work is under the PolyForm Noncommercial License 1.0.0 (see `LICENSE.md`).
-The parts below are made by others. They are not covered by that licence and keep their own terms,
-which allow them to be used and shipped with WarRig.
+The [WarRig license](LICENSE.md) applies to material owned by RuntimeRangerVS.
+The components and upstream material described below are subject to their respective terms.
 
 ## LVGL (graphics library, including its QR code generator)
 
@@ -31,10 +30,12 @@ The fonts may be used, changed and shipped with other software, but may not be s
 
 ## Print macros based on the printer's stock configuration
 
-`macros/warrig_macros.cfg` and `macros/warrig_mesh.cfg` contain copies of the printer maker's own
-PRINT_START, G29 and related macros, changed to add WarRig's options. Those copied parts stay the
-work of their original authors and under their original terms; the PolyForm licence covers only
-WarRig's own changes and additions.
+`macros/warrig_macros.cfg` and `macros/warrig_mesh.cfg` in the WarRig package adapt parts of
+QIDI's stock PRINT_START, G29 and related macros. See
+[QIDI's stock macro configuration](https://github.com/QIDITECH/QIDI_Q2/blob/main/config/gcode_macro.cfg).
+The WarRig license covers RuntimeRangerVS's original additions to the extent RuntimeRangerVS
+owns them. Redistribution of the adapted macros also requires permission under the terms
+applicable to the upstream material.
 
 ## Not shipped with WarRig
 

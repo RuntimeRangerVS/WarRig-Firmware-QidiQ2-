@@ -1,8 +1,15 @@
 Required Notice: Copyright (c) 2026 RuntimeRangerVS (https://github.com/RuntimeRangerVS)
 
-WarRig is free for personal, hobby and other noncommercial use under the PolyForm Noncommercial License 1.0.0 below.
-Selling WarRig, or using it in a paid product or service, needs separate written permission from the copyright holder.
-Parts made by others keep their own licences: see THIRD_PARTY_NOTICES.md.
+## Scope
+
+The PolyForm Noncommercial License 1.0.0 below applies to WarRig material owned by
+RuntimeRangerVS, including the project's original software, documentation and screenshots.
+
+For commercial permission, contact RuntimeRangerVS through the repository's issue tracker.
+When sharing covered material, include the Required Notice above and a copy of the
+license terms or their official URL.
+
+Third-party material is subject to its own terms. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 # PolyForm Noncommercial License 1.0.0
 
