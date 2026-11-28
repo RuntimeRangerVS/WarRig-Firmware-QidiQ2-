@@ -1,6 +1,6 @@
 # Third-party notices
 
-The [WarRig license](LICENSE.md) applies to material owned by RuntimeRangerVS.
+The [GNU General Public License, version 3](LICENSE) applies to material owned by RuntimeRangerVS.
 The components and upstream material described below are subject to their respective terms.
 
 ## LVGL (graphics library, including its QR code generator)
@@ -30,12 +30,13 @@ The fonts may be used, changed and shipped with other software, but may not be s
 
 ## Print macros based on the printer's stock configuration
 
-`macros/warrig_macros.cfg` and `macros/warrig_mesh.cfg` in the WarRig package adapt parts of
-QIDI's stock PRINT_START, G29 and related macros. See
-[QIDI's stock macro configuration](https://github.com/QIDITECH/QIDI_Q2/blob/main/config/gcode_macro.cfg).
-The WarRig license covers RuntimeRangerVS's original additions to the extent RuntimeRangerVS
-owns them. Redistribution of the adapted macros also requires permission under the terms
-applicable to the upstream material.
+`macros/warrig_macros.cfg` and `macros/warrig_mesh.cfg` in the WarRig package adapt parts
+of QIDI's stock `PRINT_START`, `G29` and related macros. QIDI publishes its
+[stock macro configuration](https://github.com/QIDITECH/QIDI_Q2/blob/main/config/gcode_macro.cfg)
+in the [GPLv3-licensed QIDI Q2 repository](https://github.com/QIDITECH/QIDI_Q2/blob/main/LICENSE).
+WarRig's changes are licensed under GPLv3. When redistributing the adapted macros, retain
+upstream notices and mark the changes and their dates as required by GPLv3. Check the
+applicable upstream terms for any portions taken from a different firmware revision.
 
 ## Not shipped with WarRig
 

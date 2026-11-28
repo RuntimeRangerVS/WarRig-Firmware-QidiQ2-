@@ -7,7 +7,7 @@
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
   <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0%20release%20candidate-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-8-555">
-  <img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-555">
+  <img alt="License" src="https://img.shields.io/badge/license-GPLv3-555">
 </p>
 
 # WarRig Firmware Mod for the QIDI Q2
@@ -428,15 +428,15 @@ WarRig uses, and thanks:
 
 ## License
 
-WarRig's original software, documentation and screenshots are available under the
-[PolyForm Noncommercial License 1.0.0](LICENSE.md). The license permits noncommercial use,
-modification and sharing. If you share covered material, include the Required Notice and
-a copy of the license terms or their official URL.
+Copyright (c) 2026 RuntimeRangerVS.
 
-For commercial permission, open an issue in this repository.
+WarRig's original software, documentation and screenshots are licensed under the
+[GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`). The license allows use,
+modification and redistribution, including commercial redistribution, under its terms.
 
-See the [third-party notices](THIRD_PARTY_NOTICES.md) for bundled components and the
-portions of the print macros derived from QIDI's stock configuration.
+If you redistribute a WarRig binary, provide the corresponding source for that exact
+build, including the scripts needed to build and install it, as required by GPLv3.
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for upstream licenses and attribution.
 
 ---
 
