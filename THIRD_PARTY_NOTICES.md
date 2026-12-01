@@ -28,6 +28,13 @@ Copyright 2016-2023 The Inter Project Authors (https://github.com/rsms/inter).
 Licence: SIL Open Font License 1.1. The full text is in `fonts/Inter-LICENSE.txt` in the package.
 The fonts may be used, changed and shipped with other software, but may not be sold on their own.
 
+## Barlow Condensed (typeface)
+
+Shipped in `fonts/Barlow_Condensed/` next to WarRig Control, which uses it for its titles.
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).
+Licence: SIL Open Font License 1.1. The full text is in `fonts/Barlow_Condensed/OFL.txt`.
+The fonts may be used, changed and shipped with other software, but may not be sold on their own.
+
 ## Print macros based on the printer's stock configuration
 
 `macros/warrig_macros.cfg` and `macros/warrig_mesh.cfg` in the WarRig package adapt parts
