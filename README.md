@@ -8,7 +8,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0%20%C2%B7%20BUILD%2058-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0%20%C2%B7%20BUILD%2059-ff9a3c">
   <img alt="Print macros" src="https://img.shields.io/badge/print%20macros-V1-555">
   <img alt="Languages" src="https://img.shields.io/badge/languages-8-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -22,8 +22,8 @@ next to the stock Klipper and Moonraker. **Nothing is flashed.** WarRig is insta
 Windows PC with **WarRig Control**, a full backup of the printer is made before the first install, and the stock
 screen stays on the printer the whole time - one button puts it back.
 
-Every WarRig change to how the printer prints is **off by default**: until you switch something on, the printer
-behaves like stock. What you switch on is saved, and the same switches are shared with the WarRig Companion app.
+Every WarRig change to how the printer prints is **off by default**: until you switch something on, prints run
+like stock. Only a few safety and comfort switches that don't change a print start on. What you switch on is saved, and the same switches are shared with the WarRig Companion app.
 
 **WarRig is an unofficial Firmware Mod. It is not made, endorsed or supported by QIDI.** Please read
 [Pros and cons](#pros-and-cons) before you install it.
@@ -32,7 +32,7 @@ behaves like stock. What you switch on is saved, and the same switches are share
 
 ## Contents
 
-- [What's new in BUILD 58](#whats-new-in-build-58)
+- [What's new in BUILD 59](#whats-new-in-build-59)
 - [Highlights](#highlights)
 - [The screen](#the-screen)
 - [Feature reference](#feature-reference)
@@ -62,7 +62,13 @@ behaves like stock. What you switch on is saved, and the same switches are share
 
 ---
 
-## What's new in BUILD 58
+## What's new in BUILD 59
+
+Three switches that don't change how a print runs are now **on by default**: **Power-loss resume**, **Wi-Fi
+always awake** and **Small system log**. If you set one of them yourself before, your choice is kept. Everything
+that changes how a print runs is still off until you switch it on.
+
+### BUILD 58
 
 | | |
 |---|---|
@@ -195,8 +201,8 @@ knows the limits, speed, motion and the bed mesh flat or in 3D.
 
 ### Print options
 
-Settings > Print options. Every switch is **off** at first (the printer then behaves like stock), except the
-two the stock printer has on. Your choices are saved on the printer and shared with the WarRig Companion app.
+Settings > Print options. Every switch that changes a print is **off** at first (prints then run like stock);
+the runout sensor and power-loss resume start on. Your choices are saved on the printer and shared with the WarRig Companion app.
 
 **Print start**
 
@@ -219,7 +225,7 @@ two the stock printer has on. Your choices are saved on the printer and shared w
 | Keep in head | Off | After a print the filament stays in the head (off: back to the tube, like stock). Can also be picked per print. |
 | Quiet mode | Off | 70 % speed, lower acceleration, softer corners. |
 | Runout sensor | **On** | The printer's own toolhead sensor pauses the print when filament runs out. |
-| Power-loss resume | Off | Saves the print position every 10 s; after a power cut the screen offers to resume. |
+| Power-loss resume | **On** | Saves the print position every 10 s; after a power cut the screen offers to resume. |
 | Firmware retraction | Off | Tells the slicer to retract with G10/G11, so retraction can be tuned on the screen and live. |
 | Skew correction | Off | Loads the measured skew at every print start (measure it first in Toolbox > Tuning). |
 | Light off after print | Off | Turns the chamber light off when a print ends (moved here from Display & sound). |
@@ -334,8 +340,8 @@ Fast, Max 150 %). While printing: flow - / + (live) and Z offset. When idle: hom
 
     | Tweak | Default | What it does when on |
     |---|---|---|
-    | Small system log | Off | Caps the system log at 50 MB (stock 500 MB). |
-    | Wi-Fi always awake | Off | Wi-Fi power save off, now and at every start. |
+    | Small system log | **On** | Caps the system log at 50 MB (stock 500 MB). |
+    | Wi-Fi always awake | **On** | Wi-Fi power save off, now and at every start. |
     | Klipper first | Off | Klipper runs ahead of the other programs on the printer. |
     | TMC autotune | Off | Klipper's autotune for the X and Y motor drivers with the printer's own motor data. Restarts Klipper; undone at once if Klipper does not come back. |
     | Maker's remote tunnel off | Off | Stops the maker's own remote link (used by their phone app) and keeps it off, even after a stock update. The WarRig app, the slicer and Tailscale are not affected. |
@@ -405,7 +411,6 @@ Be honest with yourself about these before installing. WarRig is a hobby project
 | **Some stock features are not on the WarRig screen** | The QIDI cloud and app login, the camera view, camera print-failure detection (switched off), build plate detection, the stock network speed test, exporting photos and G-code to USB, and online stock updates. Use the WarRig Companion app or the web interface for the camera. |
 | **Needs a Windows PC to install** | WarRig Control runs on Windows 10 and 11 and uses SSH. You need the printer's login password once. A USB installer can be made for other printers. |
 | **First install takes a while** | A full backup first (20-45 minutes for files and a full image), then WarRig is compiled on the printer: 10-20 minutes the first time, a minute or two for updates. |
-| **Still in testing** | Hardware testing was on 01.01.03.02 and 01.01.03.04. BUILD 57 and 58's new tools (bed screws by probe, skew, retraction, tuning tower, TMC autotune, air system, self test, factory reset, job queue) have passed every check on the PC but have not had a full run on a printer yet. |
 | **Two small changes in Klipper's own files** | Safe settings saves and the light restart after a calibration change two Klipper files on the printer (originals kept, put back when WarRig is removed). If Klipper is updated another way, they are applied again at the next start. |
 | **TMC autotune changes the drivers used for homing** | X and Y home without end switches. The StallGuard value is kept at stock, but after switching it on, home once and watch; switch it off if the head stops early or knocks. |
 | **Bed screw direction** | The turn directions follow Klipper's setting for M4 knobs that tighten clockwise. If a corner gets worse after turning, turn it the other way. |
@@ -440,17 +445,17 @@ adapted to the box commands and flush routine of the firmware they are installed
 
 ## Install
 
-The WarRig package is shared with testers while it is in testing. Public downloads will be on this repository's
+The WarRig package is shared with testers for now. Public downloads will be on this repository's
 **Releases** page.
 
-1. Unzip the package, for example to `Documents\WarRig_BUILD58`.
+1. Unzip the package, for example to `Documents\WarRig_BUILD59`.
 2. Double-click **`BUILD_WARRIG_CONTROL.cmd`**. It builds `WarRigControl.exe` with the C# compiler that comes
    with Windows - nothing is downloaded - and starts it. If Windows SmartScreen asks, choose *More info* >
    *Run anyway*.
 3. In WarRig Control, open **Printer settings**, enter the printer's IP address and password, and save. They are
    kept in `WarRig_Printer.ini` next to the program. **Keep that file private.**
 4. On **Home**, check that it finds the printer and shows the stock firmware version.
-5. Press **Install BUILD 58** and follow the steps:
+5. Press **Install BUILD 59** and follow the steps:
 
    | Step | What happens |
    |---|---|
