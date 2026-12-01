@@ -14,6 +14,10 @@
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
+</p>
+
 # WarRig Firmware Mod for the QIDI Q2
 
 WarRig replaces the stock touchscreen program on a QIDI Q2 with its own, and adds print macros that make print
@@ -57,6 +61,7 @@ behaves like stock. What you switch on is saved, and the same switches are share
 - [Languages and looks](#languages-and-looks)
 - [FAQ and troubleshooting](#faq-and-troubleshooting)
 - [Credits](#credits)
+- [Support WarRig](#support-warrig)
 - [License](#license)
 - [Disclaimer](#disclaimer)
 
@@ -662,6 +667,18 @@ WarRig uses, and thanks:
   correction, firmware retraction, the tuning tower and TMC autotune use Klipper's own modules on the printer.
 - [Tailscale](https://tailscale.com) - optional remote access, downloaded from Tailscale when you set it up.
 - [ntfy](https://ntfy.sh) - optional phone alerts.
+
+---
+
+## Support WarRig
+
+WarRig is free. If it saves you time on your Q2 and you'd like to help keep it going, you can buy me a coffee:
+
+<p>
+  <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-warrigdev-ffdd00?logo=buymeacoffee&logoColor=black"></a>
+</p>
+
+Donations are optional and don't buy support or features - bug reports and ideas are just as welcome.
 
 ---
 
