@@ -47,7 +47,7 @@ applicable upstream terms for any portions taken from a different firmware revis
 
 ## Changes to Klipper on the printer
 
-Since BUILD 58, `macros/kpatch.py` in the WarRig package makes two small changes to Klipper's own
+`macros/kpatch.py` in the WarRig package makes two small changes to Klipper's own
 `klippy/extras/save_variables.py` and `klippy/configfile.py` on the printer (safe saved-variable writes and a light
 restart after SAVE_CONFIG). Klipper is licensed under the
 [GNU General Public License, version 3](https://github.com/Klipper3d/klipper/blob/master/COPYING); the changed lines
