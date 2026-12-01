@@ -32,6 +32,11 @@ like stock. Only a few safety and comfort switches that don't change a print sta
 **WarRig is an unofficial Firmware Mod. It is not made, endorsed or supported by QIDI.** Please read
 [Pros and cons](#pros-and-cons) before you install it.
 
+> [!WARNING]
+> **Use at your own risk.** WarRig is provided as it is, with no warranty. The developer takes no responsibility
+> for any damage to your printer, its parts, the filament box, your prints or anything else, for lost data, or
+> for a void or refused warranty. See the [Disclaimer](#disclaimer).
+
 ---
 
 ## Contents
@@ -702,6 +707,14 @@ See the [third-party notices](THIRD_PARTY_NOTICES.md) for upstream licenses and 
 ## Disclaimer
 
 WarRig is an independent, unofficial Firmware Mod. QIDI, Q2 and QIDI Studio are names of their owners and are
-used here only to say which printer WarRig is for. Installing it changes how your printer starts and prints;
-you use it at your own risk. Keep the backup WarRig Control makes, run the full test after installing, and
-remove WarRig before asking QIDI for support.
+used here only to say which printer WarRig is for. WarRig is not made, endorsed or supported by QIDI.
+
+**No responsibility for damage.** WarRig is provided "as is", without warranty of any kind, as the GPL-3.0
+license says. You install and use it entirely at your own risk. The developer is not responsible for any damage
+or loss of any kind that comes from installing, using, updating or removing WarRig - including damage to the
+printer, its hotend, nozzle, bed, motors, electronics or filament box, failed or damaged prints, fire or heat
+damage, lost settings or files, downtime, or a manufacturer warranty that is voided or refused.
+
+Installing WarRig changes how your printer starts and prints. Before you install it: keep the full backup
+WarRig Control makes, run the full test afterwards, never leave the printer printing unattended until you trust
+it, and remove WarRig before asking QIDI for support. If you are not comfortable with that, do not install it.
