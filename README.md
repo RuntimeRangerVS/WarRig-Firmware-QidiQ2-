@@ -76,6 +76,11 @@ like stock. Only a few safety and comfort switches that don't change a print sta
 
 | | |
 |---|---|
+| **Three Looks** | Settings > Display & sound > Look: **Standard** (slate cards in your theme colour), or one of two wasteland Looks - **Rust Bucket** (rusty steel plates, rivets, hazard stripes) and **Interceptor** (black steel and chrome, highway yellow) with stencil titles and a gauge on Home. |
+| **More room on every page** | The bottom tab bar is gone. Tap the WR logo and page name at the top left and a page menu slides in: Home, Print, Filament, Control, Toolbox, Settings. |
+| **Machined icons, real spools** | Every icon is a machined metal chip in your theme colour, the box shows its spools in 3D, and the filament runs down the tube in its own colour while it loads. |
+| **Box climate card** | Next to the box: humidity (blue / amber / red) and box temperature. Tap it for the drying time left, Dry and Materials. |
+| **Part fan while purging** | The part fan runs at full while the nozzle purges - box flush, nozzle clean, external spool - so the purge drops off clean instead of hanging on the nozzle. |
 | **Quicker print starts** | After the bed mesh the head waits at the front right with the bed 10 mm below the nozzle - no trip to the chute and much less bed travel to the first layer. The prime line is always one short line next to the print, which also takes what oozes while the nozzle heats. |
 | **Speed-ups** | Print options > Speed-ups (off by default) now also shortens homing (a shorter pause and faster moves around it), speeds up the moves to the chute and lifts the nozzle less between probe touches. Homing speeds and the touches themselves stay as the printer makes them. |
 | **Faster probing moves** | A new Print options switch: 250 mm/s between bed mesh points (stock 100), 300 mm/s for Z tilt (stock 150). Klipper restarts when you switch it, and the change is undone at once if Klipper doesn't come back. |
@@ -97,8 +102,9 @@ The full change list is in `README.txt` in the package.
 
 ## Highlights
 
-- **A screen built for touch.** Home, Files, Filament, Control and Settings in a bottom tab bar, big tiles,
-  side panels that open over the page you are on, and changes that show the moment you tap.
+- **A screen built for touch.** Every page uses the full screen - a page menu at the top left takes you to
+  Home, Print, Filament, Control, Toolbox and Settings - with big tiles, side panels that open over the page
+  you are on, and changes that show the moment you tap. Three Looks: Standard, Rust Bucket and Interceptor.
 - **Shorter print starts, your way.** Per print or as a default: KAMP, Adaptive or full-bed mesh, reuse a mesh
   while nothing changed, skip the gantry levelling, keep the filament that is already in the head.
 - **Real calibration tools.** Full calibration, Z tilt, bed mesh, Z offset with per-plate offsets, bed screws
@@ -336,8 +342,8 @@ Fast, Max 150 %). While printing: flow - / + (live) and Z offset. When idle: hom
 ### Settings
 
 - **Wi-Fi & LAN** - networks, password keyboard, LAN details; remote access and phone alerts.
-- **Display & sound** - brightness, screen sleep, beeper, night mode, screen lock PIN, touch check, theme
-  colour with a colour wheel.
+- **Display & sound** - brightness, screen sleep, beeper, night mode, screen lock PIN, touch check, Look
+  (Standard, Rust Bucket, Interceptor) and theme colour with a colour wheel.
 - **Language** - eight languages.
 - **Print options** and **Toolbox** - see above.
 - **System** - three tabs:
@@ -592,9 +598,27 @@ applied or refused and why.
 ## Languages and looks
 
 English, Deutsch, Français, Español, Italiano, Português, Nederlands and Polski - every page, panel and message.
-Theme colours with a colour wheel, brightness, screen sleep, night mode and beeper.
+Three Looks, theme colours with a colour wheel, brightness, screen sleep, night mode and beeper.
 
-<img src="docs/images/screens/theme_panel.png" width="49%"> <img src="docs/images/screens/confirm_stop.png" width="49%">
+<p align="center"><img src="docs/images/looks.png" alt="The three Looks: Standard, Rust Bucket and Interceptor" width="100%"></p>
+
+**Standard** keeps the slate cards in the theme colour you pick. **Rust Bucket** and **Interceptor** are the two
+wasteland Looks: steel plates, rivets, cut corners, hazard stripes under the top bar and on STOP, stencil-style
+titles, condensed numbers and a gauge with a needle for the print progress. Picking a Look sets its colour; the
+theme colour can still be changed after. Every page and panel works the same in all three.
+
+<details>
+<summary><b>Every page in every Look</b></summary>
+<br>
+
+<p align="center"><img src="docs/images/looks_pages.png" alt="Home, page menu, Control and Settings in each Look" width="100%"></p>
+
+<img src="docs/images/screens/look_rust_home.png" width="49%"> <img src="docs/images/screens/look_rust_filament.png" width="49%">
+<img src="docs/images/screens/look_interceptor_home.png" width="49%"> <img src="docs/images/screens/look_interceptor_filament.png" width="49%">
+
+</details>
+
+<img src="docs/images/screens/theme_panel.png" width="49%"> <img src="docs/images/screens/nav_menu.png" width="49%">
 
 ---
 
