@@ -38,10 +38,19 @@ WarRig's changes are licensed under GPLv3. When redistributing the adapted macro
 upstream notices and mark the changes and their dates as required by GPLv3. Check the
 applicable upstream terms for any portions taken from a different firmware revision.
 
+## Changes to Klipper on the printer
+
+Since BUILD 58, `macros/kpatch.py` in the WarRig package makes two small changes to Klipper's own
+`klippy/extras/save_variables.py` and `klippy/configfile.py` on the printer (safe saved-variable writes and a light
+restart after SAVE_CONFIG). Klipper is licensed under the
+[GNU General Public License, version 3](https://github.com/Klipper3d/klipper/blob/master/COPYING); the changed lines
+in `kpatch.py` are under GPLv3 like the rest of WarRig. A copy of each original file is kept on the printer as
+`<file>.warrig_orig`, and removing WarRig puts the originals back.
+
 ## Not shipped with WarRig
 
 These are used by WarRig but are not part of it, and are not covered by its licence:
 
-- Klipper and Moonraker (GPL-3.0) are already on the printer. WarRig talks to them; it does not change or ship them.
+- Klipper and Moonraker (GPL-3.0) are already on the printer. WarRig talks to them and does not ship them.
 - Tailscale is downloaded from Tailscale by the PC tool only when you set up remote access, under Tailscale's own terms.
 - ntfy is a separate app and service you choose to use for phone alerts, under its own terms.
