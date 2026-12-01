@@ -8,7 +8,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0%20%C2%B7%20BUILD%2057-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0%20%C2%B7%20BUILD%2058-ff9a3c">
   <img alt="Print macros" src="https://img.shields.io/badge/print%20macros-V1-555">
   <img alt="Languages" src="https://img.shields.io/badge/languages-8-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
@@ -32,12 +32,14 @@ behaves like stock. What you switch on is saved, and the same switches are share
 
 ## Contents
 
-- [What's new in BUILD 57](#whats-new-in-build-57)
+- [What's new in BUILD 58](#whats-new-in-build-58)
 - [Highlights](#highlights)
 - [The screen](#the-screen)
 - [Feature reference](#feature-reference)
   - [Print options](#print-options)
   - [Toolbox](#toolbox)
+  - [Control and the air system](#control-and-the-air-system)
+  - [Files, queue and history](#files-queue-and-history)
   - [Quick menu](#quick-menu)
   - [Filament and the box](#filament-and-the-box)
   - [Settings](#settings)
@@ -60,22 +62,23 @@ behaves like stock. What you switch on is saved, and the same switches are share
 
 ---
 
-## What's new in BUILD 57
+## What's new in BUILD 58
 
 | | |
 |---|---|
-| **Bed screws by probe** | Toolbox > Levelling > Bed screws now has **Measure**: the nozzle (it is the Q2's probe) touches the four corners and each corner shows how far and which way to turn its knob. The paper method is still there. |
-| **Skew correction** | Print the included 100 mm square, measure it with calipers, and X and Y are squared up on every print. |
-| **Firmware retraction** | Retraction length and speeds, adjustable live while printing, used when the slicer sends G10/G11. |
-| **Tuning tower** | Pressure advance, nozzle temperature, retraction length or speed changes with the height for one print; the screen then works out the value at the best height. |
-| **TMC autotune** | Optional driver tuning for the X and Y motors, using the printer's own motor data. |
-| **Cleaner Print options** | All switches as an easy-to-read two-column list on the same three tabs. |
-| **Decimal keypad** | Values with decimals (caliper readings, retraction) can be typed directly. |
+| **Tidier menus** | Every feature now has one home. **Control** is for live machine control, **Toolbox** for jobs you run, **Settings > System** for status, system tweaks and reset, and **Print options** for how prints run. Duplicates were removed and misaligned text and boxes fixed. The quick menu and Home are unchanged. |
+| **Air system** | Control > Air system replaces the Cooling page: **Auto**, **Cooling** (polar cooler on, circulation off - PLA, PETG), **Heating** (circulation on, polar cooler off - ABS, ASA) and **Off**, with every fan's speed in rpm, the exhaust, the polar cooler and the chamber heater on one page. |
+| **Self test** | Toolbox > Tools > Self test checks the boards and box, homing, the nozzle, bed and chamber heaters, the part, side, hotend and exhaust fans by their speed sensors, the filament sensors and the network in about 4 minutes. The result can be saved to a USB stick. |
+| **Factory reset, two levels** | Settings > System > Reset: **WarRig settings** (every switch back to stock, nothing deleted) or a **full factory reset** like the stock one (print files, timelapses and history go; calibration and WarRig stay). A config backup is made first and you hold the button for 3 seconds. |
+| **Job queue** | Queue files from the Files page. When a print finishes, **Plate is clear** on the done card starts the next one. |
+| **History** | Totals (prints, print time, filament, finished) and a filter: All, Done, Stopped, Error. |
+| **Timelapse switch** | Print options > Printing & after switches the printer's own timelapse on or off. |
+| **Input shaper result** | Toolbox > Tuning > Input shaper shows the saved shaper and frequency per axis and what it filters. |
+| **Maker's remote tunnel off** | An optional system tweak that stops the maker's own remote link and keeps it off. Off by default. |
+| **Safe settings saves** | Always on: saved settings are written to a new file first, so a power cut can't leave them empty. After a calibration saves, Klipper restarts lightly instead of resetting the boards. |
 
-BUILD 56 before it brought a shorter print start (fewer homings, heating and wiping over the chute, a prime
-line next to the print), three bed mesh modes, a bigger filament page, a live Flow and Z offset control in the
-quick menu, a 3D layer view that draws depth correctly, and a fix for a black screen after install on some
-printers. The full history is in `README.txt` in the package.
+BUILD 57 before it brought bed screws measured by the probe, skew correction, firmware retraction, the tuning
+tower, TMC autotune and a decimal keypad. The full history is in `README.txt` in the package.
 
 ---
 
@@ -86,8 +89,10 @@ printers. The full history is in `README.txt` in the package.
 - **Shorter print starts, your way.** Per print or as a default: KAMP, Adaptive or full-bed mesh, reuse a mesh
   while nothing changed, skip the gantry levelling, keep the filament that is already in the head.
 - **Real calibration tools.** Full calibration, Z tilt, bed mesh, Z offset with per-plate offsets, bed screws
-  by probe, input shaper, PID, pressure advance, flow, extruder steps, skew correction, firmware retraction,
-  tuning tower and TMC autotune - in one Toolbox.
+  by probe, input shaper with its saved result, PID, pressure advance, flow, extruder steps, skew correction,
+  firmware retraction, tuning tower and TMC autotune - in one Toolbox, plus a 4-minute self test.
+- **An air system like the stock one.** Auto, Cooling, Heating and Off modes, every fan with its speed in rpm.
+- **Print one file after another.** A job queue, and a print history with totals and a filter.
 - **A filament box that behaves.** A drawn box with every slot, load / unload / eject, drying in the box or on
   the bed, spool turning while drying, auto refill, RFID, a guided external-spool load, and a choice after every
   print: leave the filament in the head or send it back to the tube.
@@ -96,7 +101,8 @@ printers. The full history is in `README.txt` in the package.
 - **Safety first.** Risky tools lock while printing, temperatures follow the printer's own limits, Stop asks
   twice, and if the screen ever crashes the stock screen takes over by itself.
 - **Easy to try, easy to undo.** A mandatory full backup before the first install, a 3-minute test run, a
-  one-step remove, and a keeper that puts your calibration and macros back if a stock update replaces them.
+  one-step remove, a two-level factory reset, and a keeper that puts your calibration and macros back if a
+  stock update replaces them.
 - **Remote access and phone alerts** with Tailscale and ntfy - optional, no vendor cloud, connected to your
   phone by scanning one QR code.
 
@@ -143,33 +149,44 @@ colour, feature or speed.
 </details>
 
 <details>
-<summary><b>Toolbox</b> - levelling and tuning</summary>
+<summary><b>Toolbox</b> - tools, self test, levelling and tuning</summary>
 <br>
+
+<img src="docs/images/screens/n58_tools.png" width="49%"> <img src="docs/images/screens/n58_selftest_done.png" width="49%">
 
 <img src="docs/images/screens/n57_levelling.png" width="49%"> <img src="docs/images/screens/n57_tuning.png" width="49%">
 <img src="docs/images/screens/n57_screws_measure.png" width="49%"> <img src="docs/images/screens/n57_screws_result.png" width="49%">
 <img src="docs/images/screens/n57_skew_filled.png" width="49%"> <img src="docs/images/screens/n57_retraction.png" width="49%">
-<img src="docs/images/screens/n57_tower_sheet.png" width="49%"> <img src="docs/images/screens/n57_tower_info.png" width="49%">
+<img src="docs/images/screens/n57_tower_sheet.png" width="49%"> <img src="docs/images/screens/n58_shaper.png" width="49%">
 </details>
 
 <details>
-<summary><b>Control, temperatures and the bed mesh</b></summary>
+<summary><b>Queue and history</b></summary>
 <br>
 
-Temperatures with a live graph and material presets, a keypad that knows the limits, fans, speed, motion and the
-bed mesh flat or in 3D.
+<img src="docs/images/screens/n58_queue.png" width="49%"> <img src="docs/images/screens/n58_done_queue.png" width="49%">
+<img src="docs/images/screens/n58_history.png" width="49%"> <img src="docs/images/screens/files.png" width="49%">
+</details>
 
-<img src="docs/images/screens/temperature.png" width="49%"> <img src="docs/images/screens/kp_chamber_35.png" width="49%">
+<details>
+<summary><b>Control, air system, temperatures and the bed mesh</b></summary>
+<br>
+
+The air system with its modes and fan speeds, temperatures with a live graph and material presets, a keypad that
+knows the limits, speed, motion and the bed mesh flat or in 3D.
+
+<img src="docs/images/screens/n58_air.png" width="49%"> <img src="docs/images/screens/temperature.png" width="49%">
 <img src="docs/images/screens/bedmesh_3d_turned.png" width="49%"> <img src="docs/images/screens/quick_menu.png" width="49%">
 </details>
 
 <details>
-<summary><b>Settings, print options and status</b></summary>
+<summary><b>Settings, print options and system</b></summary>
 <br>
 
-<img src="docs/images/screens/settings.png" width="49%"> <img src="docs/images/screens/health.png" width="49%">
-<img src="docs/images/screens/n57_po_start.png" width="49%"> <img src="docs/images/screens/n57_po_after.png" width="49%">
-<img src="docs/images/screens/n57_po_system.png" width="49%"> <img src="docs/images/screens/backups.png" width="49%">
+<img src="docs/images/screens/settings.png" width="49%"> <img src="docs/images/screens/n58_system_status.png" width="49%">
+<img src="docs/images/screens/n57_po_start.png" width="49%"> <img src="docs/images/screens/n58_po_after.png" width="49%">
+<img src="docs/images/screens/n58_system_tweaks.png" width="49%"> <img src="docs/images/screens/n58_system_reset.png" width="49%">
+<img src="docs/images/screens/n58_reset_confirm.png" width="49%"> <img src="docs/images/screens/backups.png" width="49%">
 </details>
 
 ---
@@ -205,15 +222,10 @@ two the stock printer has on. Your choices are saved on the printer and shared w
 | Power-loss resume | Off | Saves the print position every 10 s; after a power cut the screen offers to resume. |
 | Firmware retraction | Off | Tells the slicer to retract with G10/G11, so retraction can be tuned on the screen and live. |
 | Skew correction | Off | Loads the measured skew at every print start (measure it first in Toolbox > Tuning). |
+| Light off after print | Off | Turns the chamber light off when a print ends (moved here from Display & sound). |
+| Timelapse | Off | Switches the printer's own timelapse on, so every print is filmed. |
 
-**System** - small changes to the printer's own system, each undone by switching it off, only while idle
-
-| Option | Default | What it does when on |
-|---|---|---|
-| Small system log | Off | Caps the system log at 50 MB (stock 500 MB). |
-| Wi-Fi always awake | Off | Wi-Fi power save off, now and at every start. |
-| Klipper first | Off | Klipper runs ahead of the other programs on the printer. |
-| TMC autotune | Off | Klipper's autotune for the X and Y motor drivers with the printer's own motor data. Restarts Klipper; undone at once if Klipper does not come back. |
+The system switches that used to be a third tab here are now in [Settings > System > Tweaks](#settings).
 
 ### Toolbox
 
@@ -221,9 +233,9 @@ Settings > Toolbox. Tools that could harm a running print are dimmed while print
 
 | Tab | Tools |
 |---|---|
-| **Tools** | Clean nozzle, cut filament, park head, and other quick jobs - each with a step-by-step progress view. |
+| **Tools** | Clean nozzle, cut filament, park head and **Self test** - each with a step-by-step progress view. |
 | **Levelling** | **Full calibration** (pick Z tilt, bed mesh and/or resonance), Z tilt, bed mesh, Z offset with paper test and per-plate offsets, **Bed screws** (Measure or Paper). |
-| **Tuning** | Input shaper, PID nozzle, PID bed, pressure advance (live), flow rate (live), extruder steps, **skew correction**, **retraction** (live), **tuning tower**. |
+| **Tuning** | Input shaper (shows the saved result first), PID nozzle, PID bed, pressure advance (live), flow rate (live), extruder steps, **skew correction**, **retraction** (live), **tuning tower**. |
 | **Care** | Maintenance reminders on the factory schedule, with your own intervals. |
 
 <details>
@@ -259,6 +271,39 @@ it; pressure advance and retraction go back to what they were. Afterwards, Toolb
 the height of the best band and works out the value, and can save pressure advance or retraction straight away.
 </details>
 
+<details>
+<summary><b>Self test</b></summary>
+<br>
+
+About 4 minutes, with the plate clear and the printer idle. Each step is judged by what the printer reports:
+the boards and box answer, X, Y and Z home, the nozzle, bed and chamber heaters each warm up a few degrees and go
+off again, the part and side fans reach their speed at 60 %, the hotend and exhaust fans (which Klipper runs on
+its own) show a speed, the filament sensors answer and the network has an address. Nothing is saved or changed.
+Stop test switches every heater and fan off. The result can be saved to a USB stick as a text file.
+</details>
+
+### Control and the air system
+
+The gauge tab: **Air system**, Speed, Motion, Nozzle, Bed, Chamber and Lights.
+
+| Air mode | What it does |
+|---|---|
+| Auto | WarRig changes nothing - the print and the printer decide, like stock. |
+| Cooling | Polar cooler on, circulation fan off, chamber heater off. For PLA and PETG. |
+| Heating | Circulation fan on, polar cooler off. Keeps the chamber warm for ABS and ASA. |
+| Off | Polar cooler, circulation fan and chamber heater off. |
+
+Below the modes: the part, side and circulation fans with sliders, the exhaust (Klipper runs it), the speed of
+every fan that has a sensor, the polar cooler switch and the chamber heater.
+
+### Files, queue and history
+
+- **Job queue** - the queue button next to Print adds the file. Files > Queue orders and removes files. When a
+  print finishes, **Plate is clear** on the done card opens Start print for the next file, or starts it at once
+  when *Start the next one at once* is on. Up to 20 files.
+- **History** - prints, total print time, filament used and the share finished, with a filter for Done,
+  Stopped and Error. Print again from any finished file that is still on the printer.
+
 ### Quick menu
 
 The tab on the right edge of every page: lights, part fan, side fan, chamber vent, print speed (Quiet, Normal,
@@ -278,12 +323,29 @@ Fast, Max 150 %). While printing: flow - / + (live) and Z offset. When idle: hom
 ### Settings
 
 - **Wi-Fi & LAN** - networks, password keyboard, LAN details; remote access and phone alerts.
-- **Display & sound** - brightness, screen sleep, beeper, lights after a print, night mode, screen lock PIN,
-  touch check, theme colour with a colour wheel.
+- **Display & sound** - brightness, screen sleep, beeper, night mode, screen lock PIN, touch check, theme
+  colour with a colour wheel.
 - **Language** - eight languages.
 - **Print options** and **Toolbox** - see above.
-- **Status** - Klipper, Moonraker, box, print macros, network, CPU, memory, storage; restart, logs to a USB
-  stick, updates, power.
+- **System** - three tabs:
+  - **Status** - Klipper, Moonraker, box, print macros, network, CPU, memory, storage; restart, logs to a USB
+    stick, updates, power.
+  - **Tweaks** - small changes to the printer's own system, each undone by switching it off, only while idle:
+
+    | Tweak | Default | What it does when on |
+    |---|---|---|
+    | Small system log | Off | Caps the system log at 50 MB (stock 500 MB). |
+    | Wi-Fi always awake | Off | Wi-Fi power save off, now and at every start. |
+    | Klipper first | Off | Klipper runs ahead of the other programs on the printer. |
+    | TMC autotune | Off | Klipper's autotune for the X and Y motor drivers with the printer's own motor data. Restarts Klipper; undone at once if Klipper does not come back. |
+    | Maker's remote tunnel off | Off | Stops the maker's own remote link (used by their phone app) and keeps it off, even after a stock update. The WarRig app, the slicer and Tailscale are not affected. |
+    | Safe settings saves | Always on | Saved settings are written to a new file and swapped in, so a power cut can't leave them empty. After a calibration saves, Klipper restarts lightly instead of resetting the boards; if a board does need the reset, the screen does it on its own. |
+
+  - **Reset** - **WarRig settings**: every WarRig switch back to stock and the screen settings to default;
+    nothing is deleted, and language, touch calibration and the screen lock stay. **Full factory reset**: like
+    the stock reset - print files (the sample models come back), timelapses, print history and Moonraker's
+    database go, the saved settings go back to factory (set the Z offset again). `printer.cfg` and WarRig stay.
+    Only while idle with the filament unloaded, after a config backup, and you hold the button for 3 seconds.
 - **Backups** - configuration backups after every change (last 10 kept), copy to a USB stick, restore.
 - **Updates** - install a WarRig update from a USB stick, re-install the print macros, back to the stock screen.
 
@@ -331,7 +393,8 @@ Be honest with yourself about these before installing. WarRig is a hobby project
 | **Survives stock updates** | The keeper puts calibration and macros back by itself if a stock update replaces them (on tested firmware). |
 | **Works across firmware** | One install adapts itself to the box commands of 01.01.02.x and 01.01.03.x. |
 | **Remote and alerts without a vendor cloud** | Tailscale for private remote access, ntfy for phone alerts, both optional. |
-| **Self-checking** | A full test and diagnostic logs from WarRig Control. |
+| **Self-checking** | A self test on the screen, a full test and diagnostic logs from WarRig Control. |
+| **Easy to start over** | A two-level factory reset: WarRig settings only, or a full stock-like reset that keeps your calibration. |
 
 ### Cons
 
@@ -339,10 +402,11 @@ Be honest with yourself about these before installing. WarRig is a hobby project
 |---|---|
 | **Unofficial** | Not made or supported by QIDI. It may affect your warranty and support - check with QIDI if that matters to you, and remove WarRig before asking QIDI for help. |
 | **Stock updates are held back** | The stock updater lives in the stock screen, so it does not run while WarRig is the screen. To take a stock update: remove WarRig, update, install WarRig again. |
-| **Some stock features are not on the WarRig screen** | The QIDI cloud and app login, the camera view and timelapse settings, camera print-failure detection (switched off), build plate detection, the stock self-test and network test, exporting photos and G-code to USB, and online stock updates. Use the WarRig Companion app or the web interface for the camera. |
+| **Some stock features are not on the WarRig screen** | The QIDI cloud and app login, the camera view, camera print-failure detection (switched off), build plate detection, the stock network speed test, exporting photos and G-code to USB, and online stock updates. Use the WarRig Companion app or the web interface for the camera. |
 | **Needs a Windows PC to install** | WarRig Control runs on Windows 10 and 11 and uses SSH. You need the printer's login password once. A USB installer can be made for other printers. |
 | **First install takes a while** | A full backup first (20-45 minutes for files and a full image), then WarRig is compiled on the printer: 10-20 minutes the first time, a minute or two for updates. |
-| **Still in testing** | Hardware testing was on 01.01.03.02 and 01.01.03.04. BUILD 57's new tools (bed screws by probe, skew, retraction, tuning tower, TMC autotune) have passed every check on the PC but have not had a full run on a printer yet. |
+| **Still in testing** | Hardware testing was on 01.01.03.02 and 01.01.03.04. BUILD 57 and 58's new tools (bed screws by probe, skew, retraction, tuning tower, TMC autotune, air system, self test, factory reset, job queue) have passed every check on the PC but have not had a full run on a printer yet. |
+| **Two small changes in Klipper's own files** | Safe settings saves and the light restart after a calibration change two Klipper files on the printer (originals kept, put back when WarRig is removed). If Klipper is updated another way, they are applied again at the next start. |
 | **TMC autotune changes the drivers used for homing** | X and Y home without end switches. The StallGuard value is kept at stock, but after switching it on, home once and watch; switch it off if the head stops early or knocks. |
 | **Bed screw direction** | The turn directions follow Klipper's setting for M4 knobs that tighten clockwise. If a corner gets worse after turning, turn it the other way. |
 | **Small screen, dense pages** | 480 x 272 pixels: some pages hold a lot. Translations may have rough spots. |
@@ -379,14 +443,14 @@ adapted to the box commands and flush routine of the firmware they are installed
 The WarRig package is shared with testers while it is in testing. Public downloads will be on this repository's
 **Releases** page.
 
-1. Unzip the package, for example to `Documents\WarRig_BUILD57`.
+1. Unzip the package, for example to `Documents\WarRig_BUILD58`.
 2. Double-click **`BUILD_WARRIG_CONTROL.cmd`**. It builds `WarRigControl.exe` with the C# compiler that comes
    with Windows - nothing is downloaded - and starts it. If Windows SmartScreen asks, choose *More info* >
    *Run anyway*.
 3. In WarRig Control, open **Printer settings**, enter the printer's IP address and password, and save. They are
    kept in `WarRig_Printer.ini` next to the program. **Keep that file private.**
 4. On **Home**, check that it finds the printer and shows the stock firmware version.
-5. Press **Install BUILD 57** and follow the steps:
+5. Press **Install BUILD 58** and follow the steps:
 
    | Step | What happens |
    |---|---|
@@ -497,13 +561,17 @@ applied or refused and why.
 - **Temperature limits from the printer:** nozzle up to 350 °C, bed 120 °C, chamber 65 °C (lower if the
   printer's own limits are lower); the chamber is off or 40-65 °C; box drying 45-65 °C. The same limits hold
   for settings from the app.
-- **Stop asks twice;** an emergency stop is always there.
+- **Stop asks twice;** an emergency stop is always there. The full factory reset needs the button held for 3
+  seconds, only runs while idle with the filament unloaded, and saves a config backup first.
+- **The self test stays gentle:** the heaters only warm up a few degrees and switch off again.
 - **The nozzle is kept clear of the bed:** parking lowers the bed before the head moves, probing uses the
   printer's own probe routine, and only the paper tests bring the nozzle down to the bed - slowly, when you ask.
 - **Crash fallback:** three crashes in two minutes and the stock screen takes over until the next restart, with
   the crash saved in the logs. A frozen screen is restarted after 60 seconds.
 - **Klipper changes are checked:** new print macros and TMC autotune are undone at once if Klipper does not
   come back ready.
+- **Settings survive power cuts:** saved settings are written to a new file and swapped in, never written over
+  in place.
 - **Nothing is deleted:** the stock screen and its files stay on the printer; changed files are backed up.
 
 ---
@@ -535,7 +603,7 @@ Remove WarRig, install the stock update the normal way, then install WarRig agai
 <details><summary><b>The new tools say they need the newest print macros.</b></summary>
 
 Accept the print macros update the screen offers after installing, or use Settings > Updates > Re-install print
-macros. BUILD 57's tools need macros revision 33.
+macros. The tools from BUILD 57 and 58 need print macros revision 33.
 </details>
 
 <details><summary><b>A bed screw corner got worse after I turned it.</b></summary>
@@ -546,8 +614,22 @@ before measuring.
 
 <details><summary><b>After switching on TMC autotune the head stops early when homing.</b></summary>
 
-Switch it off in Print options > System. The X and Y drivers go back to the factory settings after a Klipper
+Switch it off in Settings > System > Tweaks. The X and Y drivers go back to the factory settings after a Klipper
 restart.
+</details>
+
+<details><summary><b>What is the difference between the two resets?</b></summary>
+
+**WarRig settings** only switches WarRig back to stock behaviour and resets the screen settings - nothing is
+deleted. **Full factory reset** does what the stock reset does: it deletes print files, timelapses and the print
+history and sets the saved settings back to factory, but keeps your calibration in `printer.cfg` and keeps
+WarRig installed. To remove WarRig itself, use *Remove the Firmware Mod* in WarRig Control.
+</details>
+
+<details><summary><b>Where did the Cooling page and the system switches go?</b></summary>
+
+Cooling is now **Control > Air system**. The system switches that were in Print options are in
+**Settings > System > Tweaks**, and "Lights after print" is in **Print options > Printing & after**.
 </details>
 
 <details><summary><b>The screen went back to the stock screen by itself.</b></summary>
