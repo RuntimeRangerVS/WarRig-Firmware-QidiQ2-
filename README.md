@@ -63,7 +63,7 @@ like stock. Only a few safety and comfort switches that don't change a print sta
 - [Remote access and phone alerts](#remote-access-and-phone-alerts)
 - [The WarRig ecosystem](#the-warrig-ecosystem)
 - [Safety](#safety)
-- [Languages and looks](#languages-and-looks)
+- [Languages and display](#languages-and-display)
 - [FAQ and troubleshooting](#faq-and-troubleshooting)
 - [Credits](#credits)
 - [Support WarRig](#support-warrig)
@@ -76,8 +76,8 @@ like stock. Only a few safety and comfort switches that don't change a print sta
 
 | | |
 |---|---|
-| **Three Looks** | Settings > Display & sound > Look: **Standard** (slate cards in your theme colour), or one of two wasteland Looks - **Rust Bucket** (rusty steel plates, rivets, hazard stripes) and **Interceptor** (black steel and chrome, highway yellow) with stencil titles and a gauge on Home. |
-| **More room on every page** | The bottom tab bar is gone. Tap the WR logo and page name at the top left and a page menu slides in: Home, Print, Filament, Control, Toolbox, Settings. |
+| **Page bar down the left side** | Home, Print, Filament, Control, Toolbox and Settings are always one tap away, and the page you are on is lit. Every page is laid out for the room beside it, and text that would not fit steps down a size instead of being cut off. |
+| **HD icons** | Every icon is drawn again at the exact size it is shown - sharper, with a soft fill inside its shapes - and icons sit level with the text beside them everywhere. |
 | **Machined icons, real spools** | Every icon is a machined metal chip in your theme colour, the box shows its spools in 3D, and the filament runs down the tube in its own colour while it loads. |
 | **Box climate card** | Next to the box: humidity (blue / amber / red) and box temperature. Tap it for the drying time left, Dry and Materials. |
 | **Part fan while purging** | The part fan runs at full while the nozzle purges - box flush, nozzle clean, external spool - so the purge drops off clean instead of hanging on the nozzle. |
@@ -102,9 +102,9 @@ The full change list is in `README.txt` in the package.
 
 ## Highlights
 
-- **A screen built for touch.** Every page uses the full screen - a page menu at the top left takes you to
-  Home, Print, Filament, Control, Toolbox and Settings - with big tiles, side panels that open over the page
-  you are on, and changes that show the moment you tap. Three Looks: Standard, Rust Bucket and Interceptor.
+- **A screen built for touch.** A page bar down the left side takes you to Home, Print, Filament, Control,
+  Toolbox and Settings in one tap, with big tiles, sharp HD icons, side panels that open over the page you are
+  on, and changes that show the moment you tap.
 - **Shorter print starts, your way.** Per print or as a default: KAMP, Adaptive or full-bed mesh, reuse a mesh
   while nothing changed, skip the gantry levelling, keep the filament that is already in the head.
 - **Real calibration tools.** Full calibration, Z tilt, bed mesh, Z offset with per-plate offsets, bed screws
@@ -342,8 +342,8 @@ Fast, Max 150 %). While printing: flow - / + (live) and Z offset. When idle: hom
 ### Settings
 
 - **Wi-Fi & LAN** - networks, password keyboard, LAN details; remote access and phone alerts.
-- **Display & sound** - brightness, screen sleep, beeper, night mode, screen lock PIN, touch check, Look
-  (Standard, Rust Bucket, Interceptor) and theme colour with a colour wheel.
+- **Display & sound** - brightness, screen sleep, beeper, night mode, screen lock PIN, touch check and
+  theme colour with a colour wheel.
 - **Language** - eight languages.
 - **Print options** and **Toolbox** - see above.
 - **System** - three tabs:
@@ -595,30 +595,14 @@ applied or refused and why.
 
 ---
 
-## Languages and looks
+## Languages and display
 
 English, Deutsch, Français, Español, Italiano, Português, Nederlands and Polski - every page, panel and message.
-Three Looks, theme colours with a colour wheel, brightness, screen sleep, night mode and beeper.
+Theme colours with a colour wheel, brightness, screen sleep, night mode and beeper.
 
-<p align="center"><img src="docs/images/looks.png" alt="The three Looks: Standard, Rust Bucket and Interceptor" width="100%"></p>
+<p align="center"><img src="docs/images/pages.png" alt="The page bar down the left side: Home, Filament and Toolbox" width="100%"></p>
 
-**Standard** keeps the slate cards in the theme colour you pick. **Rust Bucket** and **Interceptor** are the two
-wasteland Looks: steel plates, rivets, cut corners, hazard stripes under the top bar and on STOP, stencil-style
-titles, condensed numbers and a gauge with a needle for the print progress. Picking a Look sets its colour; the
-theme colour can still be changed after. Every page and panel works the same in all three.
-
-<details>
-<summary><b>Every page in every Look</b></summary>
-<br>
-
-<p align="center"><img src="docs/images/looks_pages.png" alt="Home, page menu, Control and Settings in each Look" width="100%"></p>
-
-<img src="docs/images/screens/look_rust_home.png" width="49%"> <img src="docs/images/screens/look_rust_filament.png" width="49%">
-<img src="docs/images/screens/look_interceptor_home.png" width="49%"> <img src="docs/images/screens/look_interceptor_filament.png" width="49%">
-
-</details>
-
-<img src="docs/images/screens/theme_panel.png" width="49%"> <img src="docs/images/screens/nav_menu.png" width="49%">
+<img src="docs/images/screens/theme_panel.png" width="49%"> <img src="docs/images/screens/confirm_stop.png" width="49%">
 
 ---
 
