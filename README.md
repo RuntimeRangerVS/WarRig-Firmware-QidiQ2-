@@ -28,7 +28,6 @@
 | **Quiet mode: Silent** | Off / 70% / Silent - Silent also puts the X and Y motors in their quiet mode below 100 mm/s. |
 | **Printer sounds** | The printer's own beeper for a finished print, a filament runout and an error. All off by default. |
 | **Lower bed** | Control > Motion > Lower bed sends the bed to the bottom without homing first. |
-| **Mainboard temperature** | Shown in Settings > System > Status. |
 | **Spool weight and Spoolman** | Grams left per slot, taken off after every print, a check before a print starts, and optional Spoolman. |
 | **Cold pull guide** | Toolbox > Care > Cold pull walks you through cleaning the nozzle. |
 | **Cleaner pages** | Page bar down the left, HD icons in the theme colour, bigger Filament drawing, pages that use the whole screen. |
