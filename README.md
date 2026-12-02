@@ -28,7 +28,8 @@
 | **Quiet mode: Silent** | Off / 70% / Silent - Silent also puts the X and Y motors in their quiet mode below 100 mm/s. |
 | **Printer sounds** | The printer's own beeper for a finished print, a filament runout and an error. All off by default. |
 | **Lower bed** | Control > Motion > Lower bed sends the bed to the bottom without homing first. |
-| **Mainboard temperature** | Shown in Settings > System > Status. |
+| **Dry while printing** | Box drying can keep running during a print. |
+| **Cleaner purge** | The part fan stays off while purging over the chute (like stock), then a quick pull-back, so purged filament no longer sticks to the nozzle. |
 | **Spool weight and Spoolman** | Grams left per slot, taken off after every print, a check before a print starts, and optional Spoolman. |
 | **Cold pull guide** | Toolbox > Care > Cold pull walks you through cleaning the nozzle. |
 | **Cleaner pages** | Page bar down the left, HD icons in the theme colour, bigger Filament drawing, pages that use the whole screen. |
@@ -46,6 +47,8 @@ one button puts it back.
 
 Everything that changes how a print runs is **off by default**, so prints run like stock until you switch
 something on. Your choices are saved and shared with the WarRig Companion app.
+
+<p align="center"><img src="docs/images/overview.png" alt="WarRig V1.0 at a glance" width="100%"></p>
 
 <p align="center"><img src="docs/images/gallery.png" alt="Screens of the WarRig Firmware Mod" width="100%"></p>
 
@@ -72,7 +75,7 @@ something on. Your choices are saved and shared with the WarRig Companion app.
   prime line next to the print, bed mesh by print width, print area or whole bed, a mesh that can be reused,
   optional gantry levelling and no reload when the right filament is already in.
 - **Filament and box** - a drawn box with every slot, load / unload / eject, drying in the box or on the bed,
-  spool turning while drying, auto refill, RFID, a guided external-spool load, spool weight, and a choice after
+  spool turning while drying, drying while printing, auto refill, RFID, a guided external-spool load, spool weight, and a choice after
   every print: leave the filament in the head or send it back to the tube.
 - **Toolbox** - full calibration, Z tilt, bed mesh with its settings, Z offset with per-plate offsets, bed
   screws measured by the nozzle, input shaper, PID, pressure advance, flow, extruder calibration, skew
