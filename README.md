@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.0-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.1-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-8-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -18,26 +18,27 @@
 ## What WarRig is
 
 WarRig gives the QIDI Q2 a new touchscreen and its own print macros ("V1"), running next to the stock Klipper
-and Moonraker. **Nothing is flashed.** A full backup is made before the first install, the stock screen stays
+and Moonraker. **Nothing is flashed.** A backup is made before the first install, the stock screen stays
 on the printer, and one button puts it back.
 
 Everything that changes how a print runs is **off by default** – prints run like stock until you switch
-something on, and an orange dot shows anything that is different from stock. The printer screen, the WarRig
-Companion app and the OrcaSlicer plugin share the same settings, so a change in one shows up in the others.
+something on. The printer screen, the WarRig Companion app and the OrcaSlicer plugin share the same settings,
+so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new
+## What's new in V1.1
 
 | | |
 |---|---|
-| **Status bar** | Messages appear in a thin bar at the top – filament swaps, bed cooling (with *Skip wait*), heat soak, offline – instead of pop-ups. |
-| **Clearer pages** | Centred tiles, bigger text, and every switch says its state in words first: *On · …* or *Off · …*. Choices that open a menu have a small ▾ arrow. |
-| **Board fan** | Choose 60, 40 or 25 % for an idle printer – full speed when printing or heating, faster when the printer gets warm. |
-| **Keep filament in head** | One switch: the filament stays in the head after a print and the next print from the same slot skips the reload and flush. |
-| **Light button** | On Home next to Pressure advance (printing) or Z offset (idle). |
-| **Air system** | Part, side, circulation, exhaust and board fan with live speed, plus the board temperature. |
-| **Live system stats** | CPU, RAM, free storage and up time in Settings > System. |
+| **Updates from the touchscreen** | When a new WarRig is out, a card shows on the printer screen (never during a print). *Install now* opens an update page with the download, check, install and restart – settings and calibration stay, and the version before is kept for Roll back. |
+| **Small, fast backups** | A backup now copies only what is needed to bring the printer back – a few hundred MB in a few minutes instead of a 30 GB copy. Saved in `C:\WarRig Backups`. |
+| **Tidier option pages** | No dots or On/Off words – the switch or the choice shows the setting, and notes use two lines instead of being cut off. |
+| **No cut-off text** | Every page checked in all 8 languages; messages in the top bar now use your screen language. |
+| **Board fan** | Its own row in Tweaks; changing the level no longer restarts Klipper. |
+| **Fixes** | Backup downloads that failed with "checksum differs", WarRig Control closing during a download, clearer times in Care > Health. |
+
+<p align="center"><img src="docs/images/v1/21_update_available.png" width="49%"> <img src="docs/images/v1/22_updating.png" width="49%"></p>
 
 ---
 
@@ -92,8 +93,9 @@ slows down. With a level chosen in Toolbox > Tweaks:
 | Idle and warm (50 °C and up) | speeds up, 100 % at 65 °C |
 | Klipper shut down | 100 % |
 
-The fan never stops. Saving asks first because Klipper restarts, and the change is undone at once if Klipper does
-not come back. *Stock* puts the original setting back exactly.
+The fan never stops. Switching it on or back to *Stock* asks first because Klipper restarts once, and the change
+is undone at once if Klipper does not come back; changing the level after that needs no restart. *Stock* puts the
+original setting back exactly.
 
 ### Print options
 
@@ -133,19 +135,21 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Downloads will be on the **Releases** page.
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.1.zip** from the
+[Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
 2. Enter the printer's IP address. Keep the factory login unless you changed the printer's SSH password. The
    details are saved in `WarRig_Printer.ini` next to the program – **keep that file private.**
-3. Click **Install & update**. It backs up the printer first, then builds WarRig on the printer (about 15 minutes
-   the first time).
+3. Click **Install & update**. It backs up the printer first (a few minutes), then builds WarRig on the printer
+   (about 15 minutes the first time).
 4. Try the new screen for 3 minutes, or switch over straight away. If the printer screen offers a print macros
    update, tap it.
 5. Run **Full test** in WarRig Control and watch your first print.
 
-**Update** the same way – your settings and calibration are kept. **Remove** with *Remove the Firmware Mod*:
-the stock screen and stock print macros come back, prints and calibration are not touched.
+**Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with
+*Install & update* in WarRig Control – your settings and calibration are kept. **Remove** with *Remove the Firmware
+Mod*: the stock screen and stock print macros come back, prints and calibration are not touched.
 
 <p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="80%"></p>
 
@@ -157,9 +161,9 @@ the stock screen and stock print macros come back, prints and calibration are no
 |---|---|
 | **Home** | Printer status, install and quick actions. |
 | **Install & update** | Backup, upload, build, screen and print macros, each step shown as it runs; 3-minute try; remove. |
-| **Backup & restore** | Full backup and restore. |
+| **Backup & restore** | Printer backup (a few minutes) and restore. Saved in `C:\WarRig Backups`. |
 | **Remote & alerts** | Tailscale on the printer and phone alerts. |
-| **Tools** | Install guide, services, clean-up and more. |
+| **Tools** | Screen PIN, printer password, clean-up, full test, diagnostic log, install guide. |
 | **Help & logs** | Full test, diagnostic log, logs folder. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
@@ -189,7 +193,7 @@ The installer reads the firmware version first and fits the print macros to that
 - Shorter print starts – every change is a switch that is off by default.
 - More calibration: bed screws by probe, skew, firmware retraction, tuning tower, motor tuning, mesh settings.
 - Better box handling, drying and a quieter board fan with heat safety.
-- A full backup first, nothing flashed, one-step remove.
+- A backup first, nothing flashed, one-step remove, updates from the touchscreen.
 - Your calibration and macros are put back if a stock update replaces them (on tested firmware).
 </details>
 
@@ -234,6 +238,21 @@ the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRig-Orcaslicer-Plu
 ---
 
 ## FAQ
+
+<details><summary><b>How do I update WarRig?</b></summary>
+
+When a new version is out, the printer screen shows a card – tap *Install now*. You can also check by hand in
+Settings > Updates, or use *Install & update* in WarRig Control. The version before is kept, so *Roll back* puts it
+back.
+</details>
+
+<details><summary><b>What does the backup keep, and where?</b></summary>
+
+Everything needed to bring the printer back: the boot area, Klipper with the stock parts, Moonraker and its
+database, all settings and calibration, the stock screen and services – not your print files. It is saved on your
+PC in `C:\WarRig Backups`. If the printer ever stops starting, put the stock firmware back with QIDI's USB update,
+then put the backup back.
+</details>
 
 <details><summary><b>Is anything flashed to the printer's boards?</b></summary>
 
@@ -291,5 +310,5 @@ WarRig is an independent, unofficial Firmware Mod. QIDI, Q2 and QIDI Studio are 
 say which printer WarRig is for. WarRig is provided "as is", without warranty of any kind. You install and use it
 entirely at your own risk; the developer is not responsible for any damage or loss from installing, using,
 updating or removing it – including damage to the printer or box, failed prints, fire or heat damage, lost files,
-downtime, or a voided or refused warranty. Keep the full backup, run the full test, don't leave the printer
+downtime, or a voided or refused warranty. Keep the backup, run the full test, don't leave the printer
 printing unattended until you trust it, and remove WarRig before asking QIDI for support.
