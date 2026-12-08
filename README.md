@@ -12,7 +12,6 @@
 </p>
 
 > [!WARNING]
-> **Still in testing – downloads are not public yet.** Updates are announced in the WarRig Companion app.
 > WarRig is an unofficial Firmware Mod, not made, endorsed or supported by QIDI. It comes with no warranty and you
 > use it at your own risk. Read [Pros and cons](#pros-and-cons) and the [Disclaimer](#disclaimer) first.
 
