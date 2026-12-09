@@ -5,8 +5,8 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.1-ff9a3c">
-  <img alt="Languages" src="https://img.shields.io/badge/languages-8-555">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.2-ff9a3c">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
 </p>
@@ -27,7 +27,29 @@ so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.1
+## What's new in V1.2
+
+| | |
+|---|---|
+| **4 new languages** | Russian, Chinese, Japanese and Korean, with their own fonts – 12 languages in all. |
+| **Printer page** | Settings > Printer: rename the printer (the Companion app shows the name too), set the nozzle size and type, and pick your time zone. |
+| **Nozzle check** | A file sliced for another nozzle size than the one set asks before it prints. |
+| **Extruder by hand** | Motion > Extruder: extrude or retract 5 to 50 mm, normal or slow – only with a hot nozzle and not while printing. |
+| **Sleep screen** | A clock when idle, the progress and time left while printing; dark or clock style, dimmed. |
+| **Network test** | Wi-Fi signal, cable, router, internet, name lookup, GitHub and the clock in one test. |
+| **USB stick** | Free space shown in Backups, and Format (FAT32, named WARRIG) – asks twice. |
+| **Tidier pages** | Remote & phone has its own page, Updates shows one status line with *More* for roll back and remove, Print options has Stock / Quick / Fastest cards and *Custom* on its own page, Backups has the USB stick in its own card. Help notes that cluttered the pages are gone. |
+| **Messages** | Long top-bar messages show a short version – tap it for the whole text. |
+| **Other screen programs** | KlipperScreen, HelixScreen and similar: WarRig Control asks before it installs anything, and *Remove* switches them back on. |
+| **Klipper fixes are a choice** | Safe saving, the light restart and the plate fix are offered at install – WarRig works either way. |
+| **WarRig Control** | The printer password is saved encrypted for your Windows account, an install guide, and an error wiki that explains printer messages. |
+
+<p align="center"><img src="docs/images/v1/17_print_options.png" width="49%"> <img src="docs/images/v1/23_updates.png" width="49%"></p>
+<p align="center"><img src="docs/images/v1/25_network_test.png" width="49%"> <img src="docs/images/v1/26_sleep_screen.png" width="49%"></p>
+
+<details>
+<summary><b>What was new in V1.1</b></summary>
+<br>
 
 | | |
 |---|---|
@@ -39,6 +61,8 @@ so a change in one shows up in the others.
 | **Fixes** | Backup downloads that failed with "checksum differs", WarRig Control closing during a download, clearer times in Care > Health. |
 
 <p align="center"><img src="docs/images/v1/21_update_available.png" width="49%"> <img src="docs/images/v1/22_updating.png" width="49%"></p>
+
+</details>
 
 ---
 
@@ -63,7 +87,8 @@ humidity and temperature, drying in the box or on the bed, and materials with th
 <img src="docs/images/v1/06_control.png" width="49%"> <img src="docs/images/v1/07_air_system.png" width="49%">
 
 Air system, speed, motion, nozzle, bed and chamber – each tile shows its live value. The air system works like
-stock (Auto, Cooling, Heating, Off) with sliders and live rpm for every fan.
+stock (Auto, Cooling, Heating, Off) with sliders and live rpm for every fan. Motion has a second tab, *Extruder*,
+to feed filament by hand once the nozzle is hot.
 
 ### Toolbox
 
@@ -101,7 +126,8 @@ original setting back exactly.
 
 <img src="docs/images/v1/17_print_options.png" width="60%">
 
-**Start mode:** Stock (default), Quick, Fastest or Custom – one choice instead of a page of switches.
+**Start mode:** Stock (default), Quick or Fastest – one choice instead of a page of switches. *Custom* opens its
+own page for bed mesh, reuse mesh, keep filament in head, Z tilt, faster start and faster probing.
 
 | Before print | During print | After print |
 |---|---|---|
@@ -118,8 +144,9 @@ original setting back exactly.
 
 <img src="docs/images/v1/18_settings.png" width="49%"> <img src="docs/images/v1/19_display_sound.png" width="49%">
 
-Network (Wi-Fi, phone link, access code), Display & sound (brightness, theme colour, screen sleep, screen lock,
-night mode, touch check, printer sounds), Language, Print options, Updates, Backups and System (status, live
+Network (Wi-Fi, network test, Remote & phone with the access code), Display & sound (brightness, theme colour,
+screen sleep, sleep screen, screen lock, night mode, touch check, printer sounds), Language (12), Printer (name,
+nozzle, time zone), Print options, Updates, Backups (on the printer and on a USB stick) and System (status, live
 stats, logs, restart, power, reset).
 
 <details>
@@ -128,6 +155,7 @@ stats, logs, restart, power, reset).
 
 <img src="docs/images/v1/04_materials.png" width="49%"> <img src="docs/images/v1/05_history.png" width="49%">
 <img src="docs/images/v1/08_temperature.png" width="49%"> <img src="docs/images/v1/20_theme_colour.png" width="49%">
+<img src="docs/images/v1/24_backups.png" width="49%"> <img src="docs/images/v1/27_languages.png" width="49%">
 </details>
 
 ---
@@ -135,16 +163,18 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.1.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.2.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
-2. Enter the printer's IP address. Keep the factory login unless you changed the printer's SSH password. The
-   details are saved in `WarRig_Printer.ini` next to the program – **keep that file private.**
-3. Click **Install & update**. It backs up the printer first (a few minutes), then builds WarRig on the printer
-   (about 15 minutes the first time).
-4. Try the new screen for 3 minutes, or switch over straight away. If the printer screen offers a print macros
-   update, tap it.
+2. Enter the printer's IP address (the printer shows it under Settings > Network). Keep the factory login unless
+   you changed the printer's SSH password. The password is saved encrypted for your Windows account – still,
+   **keep `WarRig_Printer.ini` private.**
+3. Click **Install & update**. If the printer has another screen program (KlipperScreen, HelixScreen ...), it asks
+   first. It backs up the printer (a few minutes), then builds WarRig on the printer (about 15 minutes the first
+   time).
+4. Try the new screen for 3 minutes, or switch over straight away. You choose whether to add the Klipper fixes.
+   If the printer screen offers a print macros update, tap it.
 5. Run **Full test** in WarRig Control and watch your first print.
 
 **Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with
@@ -164,7 +194,7 @@ Mod*: the stock screen and stock print macros come back, prints and calibration 
 | **Backup & restore** | Printer backup (a few minutes) and restore. Saved in `C:\WarRig Backups`. |
 | **Remote & alerts** | Tailscale on the printer and phone alerts. |
 | **Tools** | Screen PIN, printer password, clean-up, full test, diagnostic log, install guide. |
-| **Help & logs** | Full test, diagnostic log, logs folder. |
+| **Help & logs** | Full test, diagnostic log, logs folder, error wiki (what a printer message means and what to do). |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
 </details>
@@ -189,7 +219,7 @@ The installer reads the firmware version first and fits the print macros to that
 <summary><b>Pros</b></summary>
 <br>
 
-- A clearer touchscreen in 8 languages, with messages in a status bar instead of pop-ups.
+- A clearer touchscreen in 12 languages, with messages in a status bar instead of pop-ups.
 - Shorter print starts – every change is a switch that is off by default.
 - More calibration: bed screws by probe, skew, firmware retraction, tuning tower, motor tuning, mesh settings.
 - Better box handling, drying and a quieter board fan with heat safety.
@@ -207,7 +237,10 @@ The installer reads the firmware version first and fits the print macros to that
   build plate detection, the network speed test and online stock updates. Use the Companion app or the web
   interface for the camera.
 - **Needs a Windows PC** to install, and the first install takes a while.
-- **Small changes in Klipper's own files** for safe saving (originals kept and put back on remove).
+- **Small changes in Klipper's own files** for safe saving, if you choose them at install (originals kept and put
+  back on remove).
+- **One screen program at a time:** KlipperScreen, HelixScreen and similar are switched off while WarRig is the
+  screen (you are asked first; *Remove* switches them back on).
 - **Motor tuning (TMC)** changes the drivers used for homing – home once and watch after switching it on.
 - **Small screen** (480 × 272), and translations may have rough spots.
 - **QIDI Q2 only.**
@@ -224,6 +257,8 @@ The installer reads the firmware version first and fits the print macros to that
 - If the screen crashes three times in two minutes the stock screen takes over; a frozen screen restarts after 60 s.
 - Print macros and Klipper changes are undone at once if Klipper does not come back ready.
 - The board fan goes to full speed if Klipper shuts down or the printer gets hot.
+- Moving filament by hand only works with the nozzle at 170 °C or more and never during a print.
+- A file sliced for another nozzle size asks before it prints.
 
 ---
 
@@ -281,6 +316,12 @@ runs at full speed whenever the printer prints, heats or gets warm.
 That is the crash fallback. Run the full test in WarRig Control and make a diagnostic log.
 </details>
 
+<details><summary><b>I use KlipperScreen (or HelixScreen). Can I keep it?</b></summary>
+
+Only one screen program can run on the printer. WarRig Control asks before it installs anything; if you go ahead,
+the other program is switched off while WarRig is the screen, and *Remove the Firmware Mod* switches it back on.
+</details>
+
 <details><summary><b>Does WarRig need the internet or an account?</b></summary>
 
 No. Tailscale and ntfy are optional.
@@ -291,6 +332,7 @@ No. Tailscale and ntfy are optional.
 ## Credits
 
 [LVGL](https://lvgl.io) (MIT) for the screen, [Inter](https://rsms.me/inter/) (SIL OFL) for the type,
+[Noto Sans](https://fonts.google.com/noto) (SIL OFL) for Russian, Chinese, Japanese and Korean,
 [Klipper](https://www.klipper3d.org) and [Moonraker](https://github.com/Arksine/moonraker) already on the printer,
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).

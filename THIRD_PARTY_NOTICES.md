@@ -28,6 +28,14 @@ Copyright 2016-2023 The Inter Project Authors (https://github.com/rsms/inter).
 Licence: SIL Open Font License 1.1. The full text is in `fonts/Inter-LICENSE.txt` in the package.
 The fonts may be used, changed and shipped with other software, but may not be sold on their own.
 
+## Noto Sans CJK (typeface)
+
+Shipped in `fonts/` as `WarRig-ru.ttf`, `WarRig-zh.ttf`, `WarRig-ja.ttf` and `WarRig-ko.ttf`: the Bold weight cut down to
+the letters the Russian, Chinese, Japanese and Korean screens use, converted to TrueType outlines.
+Copyright 2014-2021 Adobe (http://www.adobe.com/).
+Licence: SIL Open Font License 1.1. The full text is in `fonts/Noto-LICENSE.txt` in the package.
+The fonts may be used, changed and shipped with other software, but may not be sold on their own.
+
 ## Barlow Condensed (typeface)
 
 Shipped in `fonts/Barlow_Condensed/` next to WarRig Control, which uses it for its titles.
