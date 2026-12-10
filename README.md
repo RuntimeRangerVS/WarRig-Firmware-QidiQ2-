@@ -27,7 +27,7 @@ so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3
+## What's new in V1.3.8
 
 | | |
 |---|---|
@@ -38,56 +38,8 @@ so a change in one shows up in the others.
 | **Filament type** | The type is read correctly from numbered filament codes, so PLA no longer shows as TPU-GF. |
 | **Live status** | Nozzle, bed and chamber temperatures and the rest of the live status update every second, and the screen does less work in the background. |
 | **Print macros** | Fixes Klipper not starting (stuck at 95 % on boot). After an update the screen checks the print macros and puts good ones back if they are broken, and broken macros are never installed. |
-| **Cool down on Home** | When the printer is idle, Home has Preheat and Cool down. Cool down switches the nozzle, bed and chamber heaters off in one tap. |
-| **Saving logs screen** | Export logs shows its own screen: the steps, the progress, how much is on the USB stick, and a note to keep the stick in until it says Done. The file is checked after it is written. |
-| **USB sticks** | Sticks are found more reliably, including ones with several partitions and exFAT or NTFS sticks. Files on the stick show in the file list, and backups and logs only go to a stick that is really there. |
-| **Printers without a box** | Fixes QDE_004_029 ("Unable to recognize the loaded filament") on printers with no filament box. Print start switches the box setting off when no box is connected, and an external spool now shows as loaded on Home and the Filament page. |
-| **Home picture** | The Home screen shows the picture from the sliced file, and the 3D view keeps the whole model on long prints. |
-| **Updates** | The printer looks for a new WarRig every 15 minutes, and a card shows on the screen as soon as one is out (never during a print). |
-| **Night mode** | A screen restart in the night, such as after an update, no longer turns the light off again. |
 
-<p align="center"><img src="docs/images/v1/28_home_ready.png" width="49%"> <img src="docs/images/v1/29_saving_logs.png" width="49%"></p>
-
-<details>
-<summary><b>What was new in V1.2</b></summary>
-<br>
-
-| | |
-|---|---|
-| **4 new languages** | Russian, Chinese, Japanese and Korean, with their own fonts – 12 languages in all. |
-| **Printer page** | Settings > Printer: rename the printer (the Companion app shows the name too), set the nozzle size and type, and pick your time zone. |
-| **Nozzle check** | A file sliced for another nozzle size than the one set asks before it prints. |
-| **Extruder by hand** | Motion > Extruder: extrude or retract 5 to 50 mm, normal or slow – only with a hot nozzle and not while printing. |
-| **Sleep screen** | A clock when idle, the progress and time left while printing; dark or clock style, dimmed. |
-| **Network test** | Wi-Fi signal, cable, router, internet, name lookup, GitHub and the clock in one test. |
-| **USB stick** | Free space shown in Backups, and Format (FAT32, named WARRIG) – asks twice. |
-| **Tidier pages** | Remote & phone has its own page, Updates shows one status line with *More* for roll back and remove, Print options has Stock / Quick / Fastest cards and *Custom* on its own page, Backups has the USB stick in its own card. Help notes that cluttered the pages are gone. |
-| **Messages** | Long top-bar messages show a short version – tap it for the whole text. |
-| **Other screen programs** | KlipperScreen, HelixScreen and similar: WarRig Control asks before it installs anything, and *Remove* switches them back on. |
-| **Klipper fixes are a choice** | Safe saving, the light restart and the plate fix are offered at install – WarRig works either way. |
-| **WarRig Control** | The printer password is saved encrypted for your Windows account, an install guide, and an error wiki that explains printer messages. |
-
-<p align="center"><img src="docs/images/v1/17_print_options.png" width="49%"> <img src="docs/images/v1/23_updates.png" width="49%"></p>
-<p align="center"><img src="docs/images/v1/25_network_test.png" width="49%"> <img src="docs/images/v1/26_sleep_screen.png" width="49%"></p>
-
-</details>
-
-<details>
-<summary><b>What was new in V1.1</b></summary>
-<br>
-
-| | |
-|---|---|
-| **Updates from the touchscreen** | When a new WarRig is out, a card shows on the printer screen (never during a print). *Install now* opens an update page with the download, check, install and restart – settings and calibration stay, and the version before is kept for Roll back. |
-| **Small, fast backups** | A backup now copies only what is needed to bring the printer back – a few hundred MB in a few minutes instead of a 30 GB copy. Saved in `C:\WarRig Backups`. |
-| **Tidier option pages** | No dots or On/Off words – the switch or the choice shows the setting, and notes use two lines instead of being cut off. |
-| **No cut-off text** | Every page checked in all 8 languages; messages in the top bar now use your screen language. |
-| **Board fan** | Its own row in Tweaks; changing the level no longer restarts Klipper. |
-| **Fixes** | Backup downloads that failed with "checksum differs", WarRig Control closing during a download, clearer times in Care > Health. |
-
-<p align="center"><img src="docs/images/v1/21_update_available.png" width="49%"> <img src="docs/images/v1/22_updating.png" width="49%"></p>
-
-</details>
+<p align="center"><img src="docs/images/v1/02_filament.png" width="49%"> <img src="docs/images/v1/28_home_ready.png" width="49%"></p>
 
 ---
 
