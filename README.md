@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.8-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.12-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -27,19 +27,19 @@ so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.8
+## What's new in V1.3.12
 
 | | |
 |---|---|
-| **Filament box** | The box is found from several signs (box online, box count, slot sensors), so a box the app sees shows on the screen too. Spool changes and RFID tags in the box show straight away. |
-| **Asks before changing the box** | The screen asks *Filament box found* or *No filament box found* before it switches the box setting on or off – nothing changes by itself. Print start only switches the box off when there is no box at all. |
-| **External spool** | Shows the loaded filament, has *Edit* for type and colour, and *Retract*: it heats the nozzle and pulls the filament back out of the gears – slowly for TPU. |
-| **Spool colours** | Colours change on the spools as soon as you switch filament, and black shows as black. |
-| **Filament type** | The type is read correctly from numbered filament codes, so PLA no longer shows as TPU-GF. |
-| **Live status** | Nozzle, bed and chamber temperatures and the rest of the live status update every second, and the screen does less work in the background. |
-| **Print macros** | Fixes Klipper not starting (stuck at 95 % on boot). After an update the screen checks the print macros and puts good ones back if they are broken, and broken macros are never installed. |
+| **Box heater and bed mesh** | Fixes the filament box stopping the printer right after the bed mesh at print start. While the mesh is saved the box heater now pauses for a moment, then carries on. |
+| **Clear message when the printer stops** | When the printer stops itself, the screen says which part stopped (filament box, toolhead board, temperature sensor, heater) and what to check, with *Restart*. If a print was running, *Resume* carries on from the last layer once the restart is done. A board that can't be found gets its own message. |
+| **Dry while printing** | The box heater waits until the first layer before it starts, so it is not on while the printer heats, levels and probes the bed. |
+| **Time left** | Counts from the first layer, so the heating and levelling at the start no longer make it far too long. The slicer's own estimate is always found, also inside .3mf files. |
+| **File names in any language** | Names with Chinese letters, accents or quotes now show properly, with their picture and 3D view, and print, reprint and resume normally. |
+| **Cleaner look** | Pop-ups, side panels, menus and messages all use the same plain edge – no coloured frames. |
+| **Diagnostics** | Each time the printer stops, the screen notes why and what was going on, and the WarRig Control diagnostic log shows it. |
 
-<p align="center"><img src="docs/images/v1/02_filament.png" width="49%"> <img src="docs/images/v1/28_home_ready.png" width="49%"></p>
+<p align="center"><img src="docs/images/v1/30_printer_stopped.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%"></p>
 
 ---
 
@@ -141,7 +141,7 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.8.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.12.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
