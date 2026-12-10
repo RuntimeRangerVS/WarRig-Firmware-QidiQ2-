@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.2-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.8-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -31,7 +31,13 @@ so a change in one shows up in the others.
 
 | | |
 |---|---|
-| **3D look** | Every page has depth now: cards with a lit top edge and a shadow, buttons that stand up and press in when tapped, and the picked tab and page glow. Same layout and features. |
+| **Filament box** | The box is found from several signs (box online, box count, slot sensors), so a box the app sees shows on the screen too. Spool changes and RFID tags in the box show straight away. |
+| **Asks before changing the box** | The screen asks *Filament box found* or *No filament box found* before it switches the box setting on or off – nothing changes by itself. Print start only switches the box off when there is no box at all. |
+| **External spool** | Shows the loaded filament, has *Edit* for type and colour, and *Retract*: it heats the nozzle and pulls the filament back out of the gears – slowly for TPU. |
+| **Spool colours** | Colours change on the spools as soon as you switch filament, and black shows as black. |
+| **Filament type** | The type is read correctly from numbered filament codes, so PLA no longer shows as TPU-GF. |
+| **Live status** | Nozzle, bed and chamber temperatures and the rest of the live status update every second, and the screen does less work in the background. |
+| **Print macros** | Fixes Klipper not starting (stuck at 95 % on boot). After an update the screen checks the print macros and puts good ones back if they are broken, and broken macros are never installed. |
 | **Cool down on Home** | When the printer is idle, Home has Preheat and Cool down. Cool down switches the nozzle, bed and chamber heaters off in one tap. |
 | **Saving logs screen** | Export logs shows its own screen: the steps, the progress, how much is on the USB stick, and a note to keep the stick in until it says Done. The file is checked after it is written. |
 | **USB sticks** | Sticks are found more reliably, including ones with several partitions and exFAT or NTFS sticks. Files on the stick show in the file list, and backups and logs only go to a stick that is really there. |
@@ -183,7 +189,7 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.2.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.8.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
