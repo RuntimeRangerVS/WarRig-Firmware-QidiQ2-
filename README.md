@@ -33,6 +33,7 @@ so a change in one shows up in the others.
 
 | | |
 |---|---|
+| **Screen status** | Fixes V1.3.21 showing an old status, for example *printing* while the printer is idle. If you are on V1.3.21, update. |
 | **External spool on printers without a filament box** | The side spool now shows as loaded on Home and on the Filament page, and prints start from it like stock. With the box setting switched off, prints also run from the external spool. |
 | **External spool after Unload** | After the screen's own Unload, the external spool shows *None loaded* and offers *Load* again, even when the toolhead sensor still reads filament. |
 | **No box, no box question** | Printers without a filament box are no longer asked *Filament box found – switch on?* |
@@ -49,13 +50,13 @@ so a change in one shows up in the others.
 | **Time left** | Uses the slicer's own percent marks in the file when they are there, so it follows the print more closely. |
 | **Bed has moved** | After a bed mesh, the screen compares it with the last one at the same bed temperature and warns when the bed has moved (off, 0.10, 0.15 or 0.25 mm). During a print it only shows a short note. |
 
-**New in WarRig Control 2.2**
+**New in WarRig Control 2.3**
 
 | | |
 |---|---|
-| **New look** | Tabs across the top – Printers, Install, Backup, Remote, Reports, Help – and a bigger window. |
-| **Several printers** | Every printer has a card with its version, temperatures, print progress and last backup. Each has its own page. Logins are saved encrypted for each printer. |
-| **Install on several printers** | Tick the printers and install on three at a time. Each row shows Send, Build, Screen and Check with its progress, and only says *Done* when the printer's screen reports the new version. A printer that is printing or off is left alone; *Update when idle* installs as soon as its print has finished. |
+| **One screen** | Your printers are in a list on the left; the picked printer, its buttons and the running job are on the right. Tabs across the top: Printers, Backups, Reports, Help. The pages follow the window when you resize it. |
+| **Several printers** | Every printer has a row with its version, state and temperatures. Pick one to work on it. Logins are saved encrypted for each printer. |
+| **Install on several printers** | Tick the printers and press *Update*: three are done at a time. The job shows Send, Build, Screen and Check with its progress, and only says *Done* when the printer's screen reports the new version. A printer that is printing or off is left alone; *Update when idle* installs as soon as its print has finished. |
 | **Package & updates** | One page for new builds: from GitHub (looked up at the start and every hour) or from a zip you were sent. The Package button turns orange when a newer build is out. |
 | **All printers at once** | Back up every ready printer, make a report from each, and use one phone-alert topic on all of them. |
 | **Reports** | Report, full test and the printer's own logs on one page, with every saved file listed by printer. |
@@ -175,10 +176,10 @@ network, and the printer idle with the screen set to never sleep. Download **War
    time).
 4. Try the new screen for 3 minutes, or switch over straight away. You choose whether to add the Klipper fixes.
    If the printer screen offers a print macros update, tap it.
-5. Run the **full test** (Reports) in WarRig Control and watch your first print.
+5. Press **Full test** (Printers) in WarRig Control and watch your first print.
 
 **Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with
-*Install* in WarRig Control (tick the printers, three are done at a time) – your settings and calibration are kept.
+WarRig Control (tick the printers on *Printers* and press *Update*, three are done at a time) – your settings and calibration are kept.
 **Remove** with *Package > Remove the Firmware Mod*: the stock screen and stock print macros come back, prints and calibration are not touched.
 
 <p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="80%"></p>
@@ -189,10 +190,8 @@ network, and the printer idle with the screen set to never sleep. Download **War
 
 | Page | What it does |
 |---|---|
-| **Printers** | A card for every printer: version, temperatures, print progress, last backup. Open one for its own page. |
-| **Install** | Install or update on one or several printers, three at a time, each step shown as it runs. |
-| **Backup** | Full printer backup (a few minutes), quick backup, backup of every ready printer. Saved in `C:\WarRig Backups`. |
-| **Remote** | Tailscale on the printer, phone alerts, and the QR codes for the Companion and ntfy apps. |
+| **Printers** | The list of printers, and the picked printer: install or update, back up, full test, report, remote access and phone alerts, and the job that is running. |
+| **Backups** | Full printer backup (a few minutes), quick backup, backup of every ready printer. Saved in `C:\WarRig Backups`. |
 | **Reports** | Report, full test, printer logs, and every saved file. |
 | **Help** | What a printer message means and what to do; tools (screen PIN, printer password, clean-up); install guide. |
 | **Package** (top right) | New builds from GitHub or a zip; first install, 3-minute try, remove. |
