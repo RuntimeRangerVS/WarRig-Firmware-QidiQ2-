@@ -59,7 +59,6 @@ so a change in one shows up in the others.
 | **Package & updates** | One page for new builds: from GitHub (looked up at the start and every hour) or from a zip you were sent. The Package button turns orange when a newer build is out. |
 | **All printers at once** | Back up every ready printer, make a report from each, and use one phone-alert topic on all of them. |
 | **Reports** | Report, full test and the printer's own logs on one page, with every saved file listed by printer. |
-| **WarRig Setup** | `WarRig_Setup.exe` installs WarRig Control for your Windows user (no admin rights) with the WarRig build of that day inside. |
 
 <p align="center"><img src="docs/images/v1/30_printer_stopped.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%"></p>
 
