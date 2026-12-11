@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.13-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.21-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -27,19 +27,39 @@ so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.13
+## What's new in V1.3.21
+
+**Fixes**
 
 | | |
 |---|---|
-| **Filament box stopping the printer** | Fixes the printer stopping with a filament box error at print start when the box heater is on. The box heater is now off for the whole print start (heating, levelling, bed mesh) and comes back on by itself when the first layer begins. This replaces the V1.3.12 fix, which did not cover every case. |
-| **Box heater kept on time** | While the box heater is on, its signal is now refreshed about every second, and a late reading from the box's temperature sensor no longer stops the printer. If that sensor stops answering, only the box heater is switched off, with a message, and the print carries on. |
-| **Clear message when the printer stops** | When the printer stops itself, the screen says which part stopped (filament box, toolhead board, temperature sensor, heater) and what to check, with *Restart*. If a print was running, *Resume* carries on from the last layer once the restart is done. A board that can't be found gets its own message. |
-| **Dry while printing and Dry now** | Neither heats the box during the print start any more; both carry on from the first layer. |
-| **Time left** | Counts from the first layer, so the heating and levelling at the start no longer make it far too long. The slicer's own estimate is always found, also inside .3mf files. |
-| **File names in any language** | Names with Chinese letters, accents or quotes now show properly, with their picture and 3D view, and print, reprint and resume normally. |
-| **Cleaner look** | Pop-ups, side panels, menus and messages all use the same plain edge – no coloured frames. |
-| **Heat-soak countdown** | The countdown in the top bar clears the moment the soak ends. |
-| **Diagnostics** | Each time the printer stops, the screen notes why and what was going on. The WarRig Control diagnostic log shows those notes and the lines just before each stop. |
+| **External spool on printers without a filament box** | The side spool now shows as loaded on Home and on the Filament page, and prints start from it like stock. With the box setting switched off, prints also run from the external spool. |
+| **External spool after Unload** | After the screen's own Unload, the external spool shows *None loaded* and offers *Load* again, even when the toolhead sensor still reads filament. |
+| **No box, no box question** | Printers without a filament box are no longer asked *Filament box found – switch on?* |
+| **Night mode after a restart** | Night mode stays set when Klipper restarts in the night (after an install or an error): the fan limits are checked every 15 seconds and set again, and the lights go off again. Lights you switched back on yourself are left alone. |
+| **Old version still showing after an install** | An install now always rebuilds every part of the screen program, then checks that every part is the new version. This fixes printers that kept showing the version before. |
+| **Spool weight** | Spools from 1000 g to 5000 g can be typed in. |
+
+**New on the printer screen**
+
+| | |
+|---|---|
+| **Printer report** | Settings > Logs and report makes one file that says what went wrong: versions, settings and the last errors, no passwords. A copy goes onto the USB stick when one is in the printer. |
+| **Klipper can't start** | When Klipper can't start, the screen says why and offers the repair: put the print macros back, restore the newest settings backup, or reset. |
+| **Time left** | Uses the slicer's own percent marks in the file when they are there, so it follows the print more closely. |
+| **Bed has moved** | After a bed mesh, the screen compares it with the last one at the same bed temperature and warns when the bed has moved (off, 0.10, 0.15 or 0.25 mm). During a print it only shows a short note. |
+
+**New in WarRig Control 2.2**
+
+| | |
+|---|---|
+| **New look** | Tabs across the top – Printers, Install, Backup, Remote, Reports, Help – and a bigger window. |
+| **Several printers** | Every printer has a card with its version, temperatures, print progress and last backup. Each has its own page. Logins are saved encrypted for each printer. |
+| **Install on several printers** | Tick the printers and install on three at a time. Each row shows Send, Build, Screen and Check with its progress, and only says *Done* when the printer's screen reports the new version. A printer that is printing or off is left alone; *Update when idle* installs as soon as its print has finished. |
+| **Package & updates** | One page for new builds: from GitHub (looked up at the start and every hour) or from a zip you were sent. The Package button turns orange when a newer build is out. |
+| **All printers at once** | Back up every ready printer, make a report from each, and use one phone-alert topic on all of them. |
+| **Reports** | Report, full test and the printer's own logs on one page, with every saved file listed by printer. |
+| **WarRig Setup** | `WarRig_Setup.exe` installs WarRig Control for your Windows user (no admin rights) with the WarRig build of that day inside. |
 
 <p align="center"><img src="docs/images/v1/30_printer_stopped.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%"></p>
 
@@ -143,23 +163,23 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.13.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.21.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
 2. Enter the printer's IP address (the printer shows it under Settings > Network). Keep the factory login unless
    you changed the printer's SSH password. The password is saved encrypted for your Windows account – still,
    **keep `WarRig_Printer.ini` private.**
-3. Click **Install & update**. If the printer has another screen program (KlipperScreen, HelixScreen ...), it asks
+3. Click **Package** (top right), then **Install or update**. If the printer has another screen program (KlipperScreen, HelixScreen ...), it asks
    first. It backs up the printer (a few minutes), then builds WarRig on the printer (about 15 minutes the first
    time).
 4. Try the new screen for 3 minutes, or switch over straight away. You choose whether to add the Klipper fixes.
    If the printer screen offers a print macros update, tap it.
-5. Run **Full test** in WarRig Control and watch your first print.
+5. Run the **full test** (Reports) in WarRig Control and watch your first print.
 
 **Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with
-*Install & update* in WarRig Control – your settings and calibration are kept. **Remove** with *Remove the Firmware
-Mod*: the stock screen and stock print macros come back, prints and calibration are not touched.
+*Install* in WarRig Control (tick the printers, three are done at a time) – your settings and calibration are kept.
+**Remove** with *Package > Remove the Firmware Mod*: the stock screen and stock print macros come back, prints and calibration are not touched.
 
 <p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="80%"></p>
 
@@ -169,12 +189,13 @@ Mod*: the stock screen and stock print macros come back, prints and calibration 
 
 | Page | What it does |
 |---|---|
-| **Home** | Printer status, install and quick actions. |
-| **Install & update** | Backup, upload, build, screen and print macros, each step shown as it runs; 3-minute try; remove. |
-| **Backup & restore** | Printer backup (a few minutes) and restore. Saved in `C:\WarRig Backups`. |
-| **Remote & alerts** | Tailscale on the printer and phone alerts. |
-| **Tools** | Screen PIN, printer password, clean-up, full test, diagnostic log, install guide. |
-| **Help & logs** | Full test, diagnostic log, logs folder, error wiki (what a printer message means and what to do). |
+| **Printers** | A card for every printer: version, temperatures, print progress, last backup. Open one for its own page. |
+| **Install** | Install or update on one or several printers, three at a time, each step shown as it runs. |
+| **Backup** | Full printer backup (a few minutes), quick backup, backup of every ready printer. Saved in `C:\WarRig Backups`. |
+| **Remote** | Tailscale on the printer, phone alerts, and the QR codes for the Companion and ntfy apps. |
+| **Reports** | Report, full test, printer logs, and every saved file. |
+| **Help** | What a printer message means and what to do; tools (screen PIN, printer password, clean-up); install guide. |
+| **Package** (top right) | New builds from GitHub or a zip; first install, 3-minute try, remove. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
 </details>
@@ -257,7 +278,7 @@ the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRig-Orcaslicer-Plu
 <details><summary><b>How do I update WarRig?</b></summary>
 
 When a new version is out, the printer screen shows a card – tap *Install now*. You can also check by hand in
-Settings > Updates, or use *Install & update* in WarRig Control. The version before is kept, so *Roll back* puts it
+Settings > Updates, or use *Install* in WarRig Control. The version before is kept, so *Roll back* puts it
 back.
 </details>
 
@@ -293,7 +314,7 @@ runs at full speed whenever the printer prints, heats or gets warm.
 
 <details><summary><b>The screen went back to the stock screen by itself.</b></summary>
 
-That is the crash fallback. Run the full test in WarRig Control and make a diagnostic log.
+That is the crash fallback. Run the full test in WarRig Control and make a report.
 </details>
 
 <details><summary><b>I use KlipperScreen (or HelixScreen). Can I keep it?</b></summary>
