@@ -5,7 +5,7 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.21-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.22-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -27,7 +27,7 @@ so a change in one shows up in the others.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.21
+## What's new in V1.3.22
 
 **Fixes**
 
@@ -60,7 +60,6 @@ so a change in one shows up in the others.
 | **Package & updates** | One page for new builds: from GitHub (looked up at the start and every hour) or from a zip you were sent. The Package button turns orange when a newer build is out. |
 | **All printers at once** | Back up every ready printer, make a report from each, and use one phone-alert topic on all of them. |
 | **Reports** | Report, full test and the printer's own logs on one page, with every saved file listed by printer. |
-| **WarRig Setup** | `WarRig_Setup.exe` installs WarRig Control for your Windows user (no admin rights) with the WarRig build of that day inside. |
 
 <p align="center"><img src="docs/images/v1/30_printer_stopped.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%"></p>
 
@@ -164,7 +163,7 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.21.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.22.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
 1. Open **WarRig Control** (`WarRigControl.exe`).
