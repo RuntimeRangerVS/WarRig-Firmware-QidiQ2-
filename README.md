@@ -5,7 +5,8 @@
 <p align="center">
   <img alt="Printer" src="https://img.shields.io/badge/printer-QIDI%20Q2-ff7a12">
   <img alt="Stock firmware" src="https://img.shields.io/badge/stock%20firmware-01.01.02.01%20to%2001.01.03.04-555">
-  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.22-ff9a3c">
+  <img alt="Version" src="https://img.shields.io/badge/WarRig-V1.3.37-ff9a3c">
+  <img alt="WarRig Control" src="https://img.shields.io/badge/WarRig%20Control-2.5-ff9a3c">
   <img alt="Languages" src="https://img.shields.io/badge/languages-12-555">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0--only-555">
   <a href="https://buymeacoffee.com/warrigdev"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support%20WarRig-ffdd00?logo=buymeacoffee&logoColor=black"></a>
@@ -15,53 +16,80 @@
 > WarRig is an unofficial Firmware Mod, not made, endorsed or supported by QIDI. It comes with no warranty and you
 > use it at your own risk. Read [Pros and cons](#pros-and-cons) and the [Disclaimer](#disclaimer) first.
 
+## Contents
+
+[What WarRig is](#what-warrig-is) · [What's new](#whats-new-in-v1337) · [The pages](#the-pages) ·
+[Install](#install) · [WarRig Control](#warrig-control) · [Compatibility](#compatibility) ·
+[Pros and cons](#pros-and-cons) · [Safety](#safety) · [Ecosystem](#the-warrig-ecosystem) · [FAQ](#faq) ·
+[License](#license)
+
 ## What WarRig is
 
-WarRig gives the QIDI Q2 a new touchscreen and its own print macros ("V1"), running next to the stock Klipper
-and Moonraker. **Nothing is flashed.** A backup is made before the first install, the stock screen stays
-on the printer, and one button puts it back.
+WarRig gives the QIDI Q2 a new touchscreen and its own print macros ("V1"). It runs next to the stock Klipper and
+Moonraker – the stock firmware stays on the printer. A full backup is made before the first install, and one
+button puts the printer back to stock.
 
-Everything that changes how a print runs is **off by default** – prints run like stock until you switch
-something on. The printer screen, the WarRig Companion app and the OrcaSlicer plugin share the same settings,
-so a change in one shows up in the others.
+- **Off by default.** Everything that changes how a print runs is switched off until you turn it on, so prints run
+  like stock. An orange dot marks every setting that is different from stock.
+- **One set of settings.** The printer screen, the WarRig Companion app and the OrcaSlicer plugin share the same
+  settings through the printer, so a change in one shows up in the others.
+- **Made for the Q2 and its filament box.** Box loading, drying, spool weight, the external spool and the box's own
+  sensors are all handled on the screen, with fixes for the stock problems that stop the printer.
+- **12 languages:** English, Deutsch, Français, Español, Italiano, Português, Nederlands, Polski, Русский, 中文,
+  日本語, 한국어.
 
 <p align="center"><img src="docs/images/gallery.png" alt="Pages of the WarRig Firmware Mod" width="100%"></p>
 
-## What's new in V1.3.22
+## What's new in V1.3.37
 
-**Fixes**
+Everything since V1.3.22.
 
-| | |
-|---|---|
-| **Screen status** | Fixes V1.3.21 showing an old status, for example *printing* while the printer is idle. If you are on V1.3.21, update. |
-| **External spool on printers without a filament box** | The side spool now shows as loaded on Home and on the Filament page, and prints start from it like stock. With the box setting switched off, prints also run from the external spool. |
-| **External spool after Unload** | After the screen's own Unload, the external spool shows *None loaded* and offers *Load* again, even when the toolhead sensor still reads filament. |
-| **No box, no box question** | Printers without a filament box are no longer asked *Filament box found – switch on?* |
-| **Night mode after a restart** | Night mode stays set when Klipper restarts in the night (after an install or an error): the fan limits are checked every 15 seconds and set again, and the lights go off again. Lights you switched back on yourself are left alone. |
-| **Old version still showing after an install** | An install now always rebuilds every part of the screen program, then checks that every part is the new version. This fixes printers that kept showing the version before. |
-| **Spool weight** | Spools from 1000 g to 5000 g can be typed in. |
-
-**New on the printer screen**
+**Filament and box**
 
 | | |
 |---|---|
-| **Printer report** | Settings > Logs and report makes one file that says what went wrong: versions, settings and the last errors, no passwords. A copy goes onto the USB stick when one is in the printer. |
-| **Klipper can't start** | When Klipper can't start, the screen says why and offers the repair: put the print macros back, restore the newest settings backup, or reset. |
-| **Time left** | Uses the slicer's own percent marks in the file when they are there, so it follows the print more closely. |
-| **Bed has moved** | After a bed mesh, the screen compares it with the last one at the same bed temperature and warns when the bed has moved (off, 0.10, 0.15 or 0.25 mm). During a print it only shows a short note. |
+| **Load and unload finish properly** | The screen waits until the printer says the load or unload is done. Before, it could say *Finished* while the nozzle was still heating, and a second tap loaded the same slot twice. Load, Unload and Eject are locked while one is running. |
+| **Already loaded** | Asking for the slot that is already in the head does nothing and says so, instead of cutting, winding back and loading it again. |
+| **Spool weight counts every print** | Each print is taken off its spool from the printer's own print history – also a print cut short by a power cut, a Klipper stop or a screen restart. A finished print takes the slicer's grams, a stopped one the share of filament that really went through. It comes off the slot the print really ran from, and Edit slot shows *Last print took … g*. |
+| **Box humidity sensor** | When the box's humidity sensor does not answer, that reading is skipped instead of stopping the whole printer. After three misses in a row the box heater is switched off; the screen says when the sensor answers again. |
+| **Box tag reading at start-up** | When the box reads its spool tags before it is ready, the read waits and tries again 5 s later instead of stopping Klipper. |
+| **Ejected slot** | A slot you eject shows empty – no colour, material or weight – until a new spool goes in. |
+| **Older box firmware** | Slot colours from box firmware 01.01.02 no longer stop Klipper. |
 
-**New in WarRig Control 2.3**
+**Calibration**
 
 | | |
 |---|---|
-| **One screen** | Your printers are in a list on the left; the picked printer, its buttons and the running job are on the right. Tabs across the top: Printers, Backups, Reports, Help. The pages follow the window when you resize it. |
-| **Several printers** | Every printer has a row with its version, state and temperatures. Pick one to work on it. Logins are saved encrypted for each printer. |
-| **Install on several printers** | Tick the printers and press *Update*: three are done at a time. The job shows Send, Build, Screen and Check with its progress, and only says *Done* when the printer's screen reports the new version. A printer that is printing or off is left alone; *Update when idle* installs as soon as its print has finished. |
-| **Package & updates** | One page for new builds: from GitHub (looked up at the start and every hour) or from a zip you were sent. The Package button turns orange when a newer build is out. |
-| **All printers at once** | Back up every ready printer, make a report from each, and use one phone-alert topic on all of them. |
-| **Reports** | Report, full test and the printer's own logs on one page, with every saved file listed by printer. |
+| **Phase correction** | Measures the small wobble of the X and Y motors at each speed and cancels it: smoother, quieter moves. You see the result for each motor and choose *Keep* or *Close*. Off until you keep a result. |
+| **Homing** | Finds how sensitive X/Y homing should be: every level is tested a few times, the ones that stop at the frame every time are marked green and the middle one is offered. Stock until you keep a result, and *Put back stock* undoes it. |
+| **Input shaper** | A gentle sweep measures X and Y and picks the best shaper; you see the result and choose *Keep* or *Close*. The accelerometer is checked first. |
+| **Tuning tab** | All eleven tuning tools on one page without scrolling, four across: motion first, then heat and filament. |
 
-<p align="center"><img src="docs/images/v1/30_printer_stopped.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%"></p>
+**Board firmware**
+
+| | |
+|---|---|
+| **Toolhead accelerometer fix** | The toolhead's accelerometer reports far fewer readings than it should, which spoils input shaper results. *Board firmware* checks it and, if you choose, puts a small fix on the toolhead board. The stock firmware is read off first and kept on the printer and on your PC, the write is read back and checked, and *Put back stock* undoes it. On the touchscreen (Settings > Updates > Board firmware) and in WarRig Control's new *Firmware* tab. |
+
+**Screen**
+
+| | |
+|---|---|
+| **Wi-Fi mark** | The signal strength at the right of the top bar on every page, with a red slash when Wi-Fi is not connected. Tap it for Network. Messages in the bar keep clear of it. |
+| **Cleaner tiles** | No more tag lines under the tile names in the Toolbox and on Home. Tile names are bigger and can use two lines. *Last: today* still shows once a tool has run. |
+| **Coloured icons** | Icons are coloured by what they are about – heat, air, motion, filament, tools, print, system – and the names match the icons. |
+| **Text in every language** | Every page checked in all 12 languages; text that was cut off is shortened or given more room. |
+| **No flicker on Tuning** | The Tuning page no longer redraws two or three times as its values come in. |
+| **Long names** | Long file names, folder paths and Wi-Fi names are no longer cut short (a long name could stop a print, a queued print or a Wi-Fi connection). |
+| **Heating inside a job** | Clean nozzle, bed mesh, full calibration, bed screws and the extruder test no longer show *Finished* while the nozzle or bed is still heating. |
+
+**WarRig Control 2.5**
+
+| | |
+|---|---|
+| **Firmware tab** | The printer's boards – toolhead, main board and box – with their firmware versions and what can be fixed on them. New board fixes will appear here as cards. |
+| **Simpler Tools and Help** | Board fixes moved from Tools to the Firmware tab; Help keeps the guide and About. |
+| **Diagnostic log** | Shows each crash once with the one before it, and says whether password-free login is set up properly. |
 
 ---
 
@@ -69,44 +97,88 @@ so a change in one shows up in the others.
 
 ### Home
 
-<img src="docs/images/v1/01_home_printing.png" width="60%">
+<img src="docs/images/screens2/01_home_printing.png" width="49%"> <img src="docs/images/screens2/02_home_ready.png" width="49%">
 
-The print card shows the file, progress, layer, time left, finish time, flow and pressure advance. Nozzle, bed,
-chamber and Z offset are one tap away. While printing: Stop, Pause, Skip object, Speed and Fans. When idle: Print
-files, what is loaded, Preheat and Cool down.
+**While printing:** the file, progress, layer, time left and finish time, flow and pressure advance, nozzle, bed,
+chamber and Z offset – each one tap away – and Stop, Pause, Skip object, Speed and Fans.
+**When idle:** Print files, nozzle, bed and chamber, what is loaded, Z offset, the light, Preheat and Cool down.
+The top bar shows what the printer is doing (heating, filament swap, bed cooling, heat soak, offline) instead of
+pop-ups, and the Wi-Fi signal at the right.
+
+### Files, history and print start
+
+<img src="docs/images/screens2/32_files.png" width="49%"> <img src="docs/images/screens2/27_history.png" width="49%">
+
+Files with a 3D layer preview, a print queue and history with totals and *Print again*. At the start of a print you
+pick the plate, which box slot or the external spool each colour comes from, and options for this print only. If
+a spool won't last the print, the screen says so first. A file sliced for another nozzle size asks before it
+prints. Power-loss resume picks up where the print stopped.
+
+<img src="docs/images/screens2/31_print_done.png" width="49%"> <img src="docs/images/screens2/26_job_running.png" width="49%">
 
 ### Filament
 
-<img src="docs/images/v1/02_filament.png" width="49%"> <img src="docs/images/v1/03_filament_box.png" width="49%">
+<img src="docs/images/screens2/03_filament.png" width="49%"> <img src="docs/images/screens2/04_filament_box.png" width="49%">
 
-The box slots and the external spool with what is loaded and what is in the head. Load, unload, eject, box
-humidity and temperature, drying in the box or on the bed, and materials with their temperatures.
+The four box slots and the external spool, what is loaded and what is in the head. Load, unload and eject; box
+humidity and temperature; drying in the box (spools can turn while drying) or on the bed; dry while printing.
 
-### Control and air system
+<img src="docs/images/screens2/33_edit_slot.png" width="49%"> <img src="docs/images/screens2/05_materials.png" width="49%">
 
-<img src="docs/images/v1/06_control.png" width="49%"> <img src="docs/images/v1/07_air_system.png" width="49%">
+**Edit slot:** colour, material and the spool – *Full* for a new spool, *Set g* to type what is left, or link it
+to a Spoolman spool. **Materials:** the box-safe list with nozzle, drying and box temperatures.
 
-Air system, speed, motion, nozzle, bed and chamber – each tile shows its live value. The air system works like
-stock (Auto, Cooling, Heating, Off) with sliders and live rpm for every fan. Motion has a second tab, *Extruder*,
-to feed filament by hand once the nozzle is hot.
+**Keep filament in head** (Print options): the filament stays in the head after a print, and the next print from
+the same slot starts without unloading, reloading or flushing. Off is stock: back to the tube and reload every print.
+
+### Control, air system and motion
+
+<img src="docs/images/screens2/06_control.png" width="49%"> <img src="docs/images/screens2/07_air_system.png" width="49%">
+<img src="docs/images/screens2/06b_motion.png" width="49%"> <img src="docs/images/screens2/08_temperature.png" width="49%">
+
+Every tile shows its live value. The air system works like stock (Auto, Cooling, Heating, Off) with a slider and
+live rpm for the part, side, circulation and exhaust fans, the board fan, the polar cooler and the chamber heater.
+Motion moves the head and bed, homes, lowers the bed and switches the motors off; its *Extruder* tab feeds filament
+by hand once the nozzle is hot. Temperatures have a live graph and material presets.
 
 ### Toolbox
 
-<img src="docs/images/v1/09_toolbox_tools.png" width="49%"> <img src="docs/images/v1/10_levelling.png" width="49%">
-<img src="docs/images/v1/11_bed_mesh_3d.png" width="49%"> <img src="docs/images/v1/12_bed_screws.png" width="49%">
-<img src="docs/images/v1/13_tuning.png" width="49%"> <img src="docs/images/v1/16_care.png" width="49%">
+<img src="docs/images/screens2/09_toolbox_tools.png" width="49%"> <img src="docs/images/screens2/10_levelling.png" width="49%">
 
 | Tab | What is in it |
 |---|---|
 | **Tools** | Clean nozzle, cut filament, park head, self test, cold pull, home all, lower bed, motors off |
-| **Levelling** | Full calibration (Z tilt, bed mesh and resonance in one go), Z tilt, bed mesh (heat map, numbers, 3D), Z offset per plate, bed screws measured by the nozzle |
-| **Tuning** | Input shaper, PID nozzle, PID bed, pressure advance, flow rate, extruder calibration, skew correction, firmware retraction, tuning tower |
-| **Tweaks** | Small system log, Wi-Fi always awake, Klipper priority, motor tuning (TMC), maker's cloud link off, safe saving, board fan |
+| **Levelling** | Full calibration (Z tilt, bed mesh and resonance in one go – pick the parts), Z tilt, bed mesh, Z offset per plate, bed screws |
+| **Tuning** | Input shaper, phase correction, homing, skew, PID nozzle, PID bed, pressure advance, flow rate, extruder, firmware retraction, tuning tower |
+| **Tweaks** | Small system log, Wi-Fi always awake, Klipper priority, maker's cloud link off, safe saving, board fan |
 | **Care** | Maintenance schedule with reminders – shafts, lead screws, desiccant, PTFE tubes, fans – and your own items |
 
-### Board fan
+Tools that could hurt a running print are dimmed with a lock while printing; tapping one says why.
 
-<img src="docs/images/v1/14_tweaks.png" width="49%"> <img src="docs/images/v1/15_board_fan.png" width="49%">
+#### Bed mesh and bed screws
+
+<img src="docs/images/screens2/11_bed_mesh_3d.png" width="49%"> <img src="docs/images/screens2/12_bed_screws.png" width="49%">
+
+The bed mesh as a heat map, numbers or a 3D view you can turn, with range, highest and lowest point. After a new
+mesh the screen compares it with the last one at the same bed temperature and warns when the bed has moved.
+Bed screws are measured by the nozzle at the four corners and shown with the turn for each screw – or use the
+paper test.
+
+#### Tuning
+
+<img src="docs/images/screens2/13_tuning.png" width="49%"> <img src="docs/images/screens2/14_input_shaper.png" width="49%">
+<img src="docs/images/screens2/15_phase_correction.png" width="49%"> <img src="docs/images/screens2/16_homing.png" width="49%">
+
+- **Input shaper:** a gentle sweep of X and Y; the result shows the best shaper and frequency for each axis and the
+  vibration left. *Keep* saves it (Klipper restarts), *Close* changes nothing.
+- **Phase correction:** the wobble at each speed before (grey) and after (green) the correction, for each motor.
+  Off until you keep a result.
+- **Homing:** every sensitivity level tested – red stops early, green stops at the frame, grey stops late – with the
+  middle green level offered for each motor.
+- **Skew, PID, pressure advance, flow rate, extruder, firmware retraction and tuning tower** each have their own
+  guided page, and their saved values show on the tiles.
+
+#### Board fan
 
 Stock runs the mainboard fan at full speed whenever the Z motors are on – and the Q2 keeps them on, so it never
 slows down. With a level chosen in Toolbox > Tweaks:
@@ -118,16 +190,13 @@ slows down. With a level chosen in Toolbox > Tweaks:
 | Idle and warm (50 °C and up) | speeds up, 100 % at 65 °C |
 | Klipper shut down | 100 % |
 
-The fan never stops. Switching it on or back to *Stock* asks first because Klipper restarts once, and the change
-is undone at once if Klipper does not come back; changing the level after that needs no restart. *Stock* puts the
-original setting back exactly.
+The fan never stops. *Stock* puts the original setting back exactly.
 
 ### Print options
 
-<img src="docs/images/v1/17_print_options.png" width="60%">
+<img src="docs/images/screens2/17_print_options.png" width="60%">
 
-**Start mode:** Stock (default), Quick or Fastest – one choice instead of a page of switches. *Custom* opens its
-own page for bed mesh, reuse mesh, keep filament in head, Z tilt, faster start and faster probing.
+**Start mode:** Stock (default), Quick, Fastest or Custom – one choice instead of a page of switches.
 
 | Before print | During print | After print |
 |---|---|---|
@@ -139,23 +208,48 @@ own page for bed mesh, reuse mesh, keep filament in head, Z tilt, faster start a
 | Faster probing moves | Skew correction | |
 | Preheat early | Timelapse | |
 | Heat soak | Chamber pre-heat | |
+| Polar cooler | | |
 
 ### Settings
 
-<img src="docs/images/v1/18_settings.png" width="49%"> <img src="docs/images/v1/19_display_sound.png" width="49%">
+<img src="docs/images/screens2/18_settings.png" width="49%"> <img src="docs/images/screens2/19_display_sound.png" width="49%">
+<img src="docs/images/screens2/25_network.png" width="49%"> <img src="docs/images/screens2/28_printer.png" width="49%">
 
-Network (Wi-Fi, network test, Remote & phone with the access code), Display & sound (brightness, theme colour,
-screen sleep, sleep screen, screen lock, night mode, touch check, printer sounds), Language (12), Printer (name,
-nozzle, time zone), Print options, Updates, Backups (on the printer and on a USB stick) and System (status, live
-stats, logs, restart, power, reset).
+| | |
+|---|---|
+| **Network** | Wi-Fi networks and password, network test, remote access and phone alerts with an access code |
+| **Display & sound** | Brightness, theme colour, screen sleep and sleep screen, screen lock PIN, night mode, touch check, printer sounds |
+| **Language** | 12 languages |
+| **Printer** | Name, nozzle size and type, time zone |
+| **Print options** | See above |
+| **Updates** | Check for updates, install, roll back, re-install the print macros, board firmware |
+| **Backups** | Settings backups on the printer and on a USB stick (with USB stick format) |
+| **System** | Status, live CPU / RAM / storage, logs and printer report, restart, power, reset |
+
+#### Updates and board firmware
+
+<img src="docs/images/screens2/20_updates.png" width="49%"> <img src="docs/images/screens2/21_board_firmware.png" width="49%">
+
+*Board firmware* shows the toolhead board's firmware, how many accelerometer readings it gives a second and whether a
+stock copy is kept. *Fix* takes about 3 minutes: the screen stays on and shows each step – do not switch the printer
+off until it says *Done*. It only runs with the printer idle and the heaters off, and only on the toolhead
+firmware it was made for.
+
+<img src="docs/images/screens2/22_board_firmware_done.png" width="49%"> <img src="docs/images/screens2/23_backups.png" width="49%">
+
+### When something goes wrong
+
+<img src="docs/images/screens2/30_box_stopped.png" width="49%"> <img src="docs/images/screens2/29_logs_report.png" width="49%">
+
+When Klipper stops, the screen says why in plain words and offers the fix – restart the board, put the print
+macros back, restore the newest settings backup or reset. *Logs and report* saves one file that says what went
+wrong (versions, settings and the last errors, no passwords), on the printer and on a USB stick.
 
 <details>
 <summary><b>More screens</b></summary>
 <br>
 
-<img src="docs/images/v1/04_materials.png" width="49%"> <img src="docs/images/v1/05_history.png" width="49%">
-<img src="docs/images/v1/08_temperature.png" width="49%"> <img src="docs/images/v1/20_theme_colour.png" width="49%">
-<img src="docs/images/v1/24_backups.png" width="49%"> <img src="docs/images/v1/27_languages.png" width="49%">
+<img src="docs/images/screens2/24_languages.png" width="49%">
 </details>
 
 ---
@@ -163,40 +257,51 @@ stats, logs, restart, power, reset).
 ## Install
 
 You need a QIDI Q2 on a firmware from the [compatibility](#compatibility) table, a Windows 10 or 11 PC on the same
-network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.22.zip** from the
+network, and the printer idle with the screen set to never sleep. Download **WarRig_V1.3.37.zip** from the
 [Releases](https://github.com/RuntimeRangerVS/WarRig-Firmware-QidiQ2-/releases) page and unzip it.
 
-1. Open **WarRig Control** (`WarRigControl.exe`).
-2. Enter the printer's IP address (the printer shows it under Settings > Network). Keep the factory login unless
-   you changed the printer's SSH password. The password is saved encrypted for your Windows account – still,
-   **keep `WarRig_Printer.ini` private.**
-3. Click **Package** (top right), then **Install or update**. If the printer has another screen program (KlipperScreen, HelixScreen ...), it asks
-   first. It backs up the printer (a few minutes), then builds WarRig on the printer (about 15 minutes the first
-   time).
+1. Open **WarRig Control** (`WarRigControl.exe`, in the zip).
+2. Add the printer with its IP address (the printer shows it under Settings > Network), or press *Find*. Keep the
+   factory login unless you changed the printer's SSH password. The password is saved encrypted for your Windows
+   account – still, **keep `WarRig_Printer.ini` private.**
+3. Click **Package** (top right), then **Install or update**. If the printer has another screen program
+   (KlipperScreen, HelixScreen ...), it asks first. It backs up the printer (a few minutes), then builds WarRig on
+   the printer (about 10–20 minutes the first time, faster after that).
 4. Try the new screen for 3 minutes, or switch over straight away. You choose whether to add the Klipper fixes.
    If the printer screen offers a print macros update, tap it.
-5. Press **Full test** (Printers) in WarRig Control and watch your first print.
+5. Press **Full test** in WarRig Control and watch your first print.
 
-**Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with
-WarRig Control (tick the printers on *Printers* and press *Update*, three are done at a time) – your settings and calibration are kept.
-**Remove** with *Package > Remove the Firmware Mod*: the stock screen and stock print macros come back, prints and calibration are not touched.
+**Update** on the printer screen when the update card shows (or Settings > Updates > Check now), or with WarRig
+Control (tick the printers on *Printers* and press *Update* – three are done at a time). Your settings and
+calibration are kept, and the version before is kept for *Roll back*.
 
-<p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="80%"></p>
+**Remove** with *Package > Remove the Firmware Mod*: the stock screen and stock print macros come back; prints and
+calibration are not touched.
 
-<details>
-<summary><b>WarRig Control pages</b></summary>
-<br>
+After an update that brings new print macros, Klipper restarts once.
+
+---
+
+## WarRig Control
+
+<p align="center"><img src="docs/images/pctool.png" alt="WarRig Control" width="90%"></p>
+
+WarRig Control is the Windows program in the WarRig zip. It installs, updates, backs up, tests and removes WarRig
+on one printer or many.
 
 | Page | What it does |
 |---|---|
-| **Printers** | The list of printers, and the picked printer: install or update, back up, full test, report, remote access and phone alerts, and the job that is running. |
-| **Backups** | Full printer backup (a few minutes), quick backup, backup of every ready printer. Saved in `C:\WarRig Backups`. |
-| **Reports** | Report, full test, printer logs, and every saved file. |
-| **Help** | What a printer message means and what to do; tools (screen PIN, printer password, clean-up); install guide. |
-| **Package** (top right) | New builds from GitHub or a zip; first install, 3-minute try, remove. |
+| **Printers** | Your printers in a list, each with its version, state and temperatures. The picked printer: package, back up, full test, report, remote access and phone alerts, and the job that is running (Send, Build, Screen, Check). Install on several printers at once – three at a time; a printer that is printing or off is left alone, and *Update when idle* installs as soon as its print has finished. |
+| **Backups** | Full printer backup (a few minutes), quick backup of the important files, back up every ready printer. Saved in `C:\WarRig Backups`, with *Put back*, *Check* and *Folder* for each. |
+| **Reports** | Report, full test and the printer's logs, with every saved file listed by printer. |
+| **Help** | What a printer message means and what to do, the step-by-step install guide and About. |
+| **Tools** | Clear the screen PIN, change the printer password, clean up old files, open your WarRig folder. |
+| **Firmware** | The toolhead, main board and box with their firmware, and the toolhead accelerometer fix with *Check*, *Fix*, *Put back stock* and the folder of saved copies. |
+| **Package** (top right) | New builds from GitHub (looked up at the start and every hour) or from a zip you were sent; install, the 3-minute try, remove. |
 
 Everything that changes the printer asks first and only runs while the printer is idle.
-</details>
+
+<p align="center"><img src="docs/images/pctool_reports.png" alt="WarRig Control – Reports" width="80%"></p>
 
 ---
 
@@ -207,8 +312,10 @@ Everything that changes the printer asks first and only runs while the printer i
 | 01.01.03.04, 01.01.03.02 | tested on a printer |
 | 01.01.03.01, 01.01.02.01 – 01.01.02.04 | checked against its configuration |
 | newer than 01.01.03.04 | the installer stops and changes nothing |
+| 01.01.01.xx | not supported |
 
-The installer reads the firmware version first and fits the print macros to that firmware's box commands.
+The installer reads the firmware version first and fits the print macros to that firmware's box commands. The
+toolhead accelerometer fix only runs on toolhead firmware 02.02.01.08.
 
 ---
 
@@ -218,11 +325,14 @@ The installer reads the firmware version first and fits the print macros to that
 <summary><b>Pros</b></summary>
 <br>
 
-- A clearer touchscreen in 12 languages, with messages in a status bar instead of pop-ups.
+- A clearer touchscreen in 12 languages, with messages in the top bar instead of pop-ups.
 - Shorter print starts – every change is a switch that is off by default.
-- More calibration: bed screws by probe, skew, firmware retraction, tuning tower, motor tuning, mesh settings.
-- Better box handling, drying and a quieter board fan with heat safety.
-- A backup first, nothing flashed, one-step remove, updates from the touchscreen.
+- More calibration: input shaper with Keep or Close, phase correction, homing sensitivity, bed screws by probe,
+  skew, firmware retraction, tuning tower, mesh settings.
+- Better box handling: loads that finish properly, spool weight that counts every print, drying, and fixes for
+  the box sensor and tag reading that stop the stock printer.
+- A quieter board fan with heat safety.
+- A backup first, a one-step remove, updates from the touchscreen.
 - Your calibration and macros are put back if a stock update replaces them (on tested firmware).
 </details>
 
@@ -238,9 +348,10 @@ The installer reads the firmware version first and fits the print macros to that
 - **Needs a Windows PC** to install, and the first install takes a while.
 - **Small changes in Klipper's own files** for safe saving, if you choose them at install (originals kept and put
   back on remove).
+- **The accelerometer fix writes to the toolhead board** – only if you choose it. The stock copy is kept and *Put
+  back stock* undoes it.
 - **One screen program at a time:** KlipperScreen, HelixScreen and similar are switched off while WarRig is the
   screen (you are asked first; *Remove* switches them back on).
-- **Motor tuning (TMC)** changes the drivers used for homing – home once and watch after switching it on.
 - **Small screen** (480 × 272), and translations may have rough spots.
 - **QIDI Q2 only.**
 </details>
@@ -253,11 +364,16 @@ The installer reads the firmware version first and fits the print macros to that
 - Stop asks twice. The full factory reset needs the button held for 3 seconds and makes a config backup first.
 - The nozzle is kept clear of the bed: X and Y are homed again at every print start, parking lowers the bed
   first, and only the paper tests bring the nozzle down.
+- Load, unload and eject can't be started twice, and a job only says *Finished* when the printer says so.
+- A box sensor that stops answering switches the box heater off instead of leaving it running blind.
+- Phase correction, homing and input shaper change nothing until you keep a result; homing tests stop at once and
+  put the stock setting back if you press Stop.
+- Board firmware: the stock copy is read and checked before anything is written, the new firmware is read back and
+  checked, and a failed write puts the stock firmware back. Idle printer and heaters off only.
 - If the screen crashes three times in two minutes the stock screen takes over; a frozen screen restarts after 60 s.
 - Print macros and Klipper changes are undone at once if Klipper does not come back ready.
 - The board fan goes to full speed if Klipper shuts down or the printer gets hot.
 - Moving filament by hand only works with the nozzle at 170 °C or more and never during a print.
-- A file sliced for another nozzle size asks before it prints.
 
 ---
 
@@ -265,7 +381,7 @@ The installer reads the firmware version first and fits the print macros to that
 
 <p align="center"><img src="docs/images/ecosystem.png" alt="WarRig ecosystem" width="100%"></p>
 
-The printer is the hub. Settings and next-print options are shared through Moonraker's own database with
+The printer is the hub. Settings, the box and next-print options are shared through Moonraker's own database with
 [WarRig Companion](https://github.com/RuntimeRangerVS/WarRigCompanionApp) (Android),
 the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRig-Orcaslicer-Plugin) and WarRig Control.
 
@@ -276,8 +392,28 @@ the [OrcaSlicer plugin](https://github.com/RuntimeRangerVS/WarRig-Orcaslicer-Plu
 <details><summary><b>How do I update WarRig?</b></summary>
 
 When a new version is out, the printer screen shows a card – tap *Install now*. You can also check by hand in
-Settings > Updates, or use *Install* in WarRig Control. The version before is kept, so *Roll back* puts it
-back.
+Settings > Updates, or use *Update* in WarRig Control. The version before is kept, so *Roll back* puts it back.
+</details>
+
+<details><summary><b>Is anything flashed to the printer's boards?</b></summary>
+
+Not unless you choose it. WarRig itself is a program and a set of macros next to the stock firmware. The only
+board write is the optional toolhead accelerometer fix (Board firmware), which keeps the stock copy and can be
+undone with *Put back stock*.
+</details>
+
+<details><summary><b>Should I use the accelerometer fix?</b></summary>
+
+Press *Check* first – it changes nothing. If the toolhead reports about 400 readings a second instead of about 1600,
+input shaper results are off and the fix helps. Run input shaper again afterwards; old results were measured at
+the slow rate.
+</details>
+
+<details><summary><b>Why didn't my spool weight go down?</b></summary>
+
+The weight only counts for a slot whose weight is set (Edit slot > *Full* or *Set g*). Prints from before the
+update to V1.3.37 are not counted – set the weight once after updating, and every print from then on comes off,
+including ones stopped by a power cut.
 </details>
 
 <details><summary><b>What does the backup keep, and where?</b></summary>
@@ -286,11 +422,6 @@ Everything needed to bring the printer back: the boot area, Klipper with the sto
 database, all settings and calibration, the stock screen and services – not your print files. It is saved on your
 PC in `C:\WarRig Backups`. If the printer ever stops starting, put the stock firmware back with QIDI's USB update,
 then put the backup back.
-</details>
-
-<details><summary><b>Is anything flashed to the printer's boards?</b></summary>
-
-No. WarRig is a program and a set of macros next to the stock firmware.
 </details>
 
 <details><summary><b>A tool says it needs the newest print macros.</b></summary>
@@ -302,12 +433,6 @@ Accept the update the screen offers, or use Settings > Updates > Re-install prin
 
 **WarRig settings** switches WarRig back to stock behaviour and deletes nothing. **Full factory reset** works like
 the stock reset (print files, timelapses, history and saved settings go) but keeps `printer.cfg` and WarRig.
-</details>
-
-<details><summary><b>Why is the board fan quieter now?</b></summary>
-
-Only if you chose a level in Toolbox > Tweaks > Board fan. Stock keeps it at full speed. With a level, it still
-runs at full speed whenever the printer prints, heats or gets warm.
 </details>
 
 <details><summary><b>The screen went back to the stock screen by itself.</b></summary>
@@ -323,7 +448,7 @@ the other program is switched off while WarRig is the screen, and *Remove the Fi
 
 <details><summary><b>Does WarRig need the internet or an account?</b></summary>
 
-No. Tailscale and ntfy are optional.
+No. Update checks, Tailscale and ntfy are optional.
 </details>
 
 ---
@@ -333,6 +458,7 @@ No. Tailscale and ntfy are optional.
 [LVGL](https://lvgl.io) (MIT) for the screen, [Inter](https://rsms.me/inter/) (SIL OFL) for the type,
 [Noto Sans](https://fonts.google.com/noto) (SIL OFL) for Russian, Chinese, Japanese and Korean,
 [Klipper](https://www.klipper3d.org) and [Moonraker](https://github.com/Arksine/moonraker) already on the printer,
+phase correction based on [klipper-phase-correction](https://github.com/tetsu97/klipper-phase-correction),
 and optional [Tailscale](https://tailscale.com) and [ntfy](https://ntfy.sh). See the
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
@@ -350,6 +476,6 @@ including the scripts needed to build and install it.
 WarRig is an independent, unofficial Firmware Mod. QIDI, Q2 and QIDI Studio are names of their owners, used only to
 say which printer WarRig is for. WarRig is provided "as is", without warranty of any kind. You install and use it
 entirely at your own risk; the developer is not responsible for any damage or loss from installing, using,
-updating or removing it – including damage to the printer or box, failed prints, fire or heat damage, lost files,
-downtime, or a voided or refused warranty. Keep the backup, run the full test, don't leave the printer
+updating or removing it – including damage to the printer, its boards or box, failed prints, fire or heat damage,
+lost files, downtime, or a voided or refused warranty. Keep the backup, run the full test, don't leave the printer
 printing unattended until you trust it, and remove WarRig before asking QIDI for support.
